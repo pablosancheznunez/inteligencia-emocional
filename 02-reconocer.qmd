@@ -150,6 +150,12 @@ digraph {
 Por ejemplo, «frustrado» (algo bloquea tu objetivo) o «desanimado» si dura días; cada una sugiere una respuesta distinta (cambiar de estrategia, pedir ayuda, descansar).
 :::
 
+**Intermedio.** Escribe tres emociones distintas que podría estar sintiendo una persona que dice «estoy agobiada» la semana antes de entregar la tesis, y qué necesidad indica cada una.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: ansiedad (necesita planificar y reducir la incertidumbre), frustración (necesita resolver un obstáculo concreto) y cansancio (necesita descansar). Nombrarlas con precisión sugiere respuestas distintas.
+:::
+
 **Avanzado.** Lleva un diario emocional de una semana y analiza cuántas emociones distintas has nombrado.
 
 ::: {.webex-solution boton="Ver solución"}

@@ -156,6 +156,12 @@ digraph {
 La carga de trabajo (y también el control, si no se puede negociar).
 :::
 
+**Intermedio.** Señala dos indicios que distinguen el agotamiento profesional del cansancio normal tras una semana dura.
+
+::: {.webex-solution boton="Ver solución"}
+El agotamiento no se recupera con el descanso de un fin de semana y suele ir acompañado de cinismo o distanciamiento del trabajo y de una sensación de ineficacia. Si persisten semanas, conviene pedir ayuda profesional.
+:::
+
 **Avanzado.** Propón una acción individual y una organizativa para el área de mayor desajuste en tu entorno (puede ser un caso ficticio).
 
 ::: {.webex-solution boton="Ver solución"}

@@ -1,0 +1,242 @@
+---
+engine: markdown
+---
+
+# Capítulo 7. Rechazo, crítica y fracaso en la carrera investigadora {#sec-cap7}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Entender el rechazo como una parte frecuente y esperable del trabajo científico.
+- Procesar una evaluación negativa en fases: reaccionar, entender y decidir.
+- Usar herramientas como el «CV de fracasos» y la revisión de lo aprendido para sostener la motivación.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Tasa de aceptación](92-glosario.qmd#gl-aceptacion) · [CV de fracasos](92-glosario.qmd#gl-cv-fracasos) · [Perfeccionismo](92-glosario.qmd#gl-perfeccionismo) · [Atribución](92-glosario.qmd#gl-atribucion) · [Resiliencia](92-glosario.qmd#gl-resiliencia)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Stefan, M. (2010). [A CV of failures](https://doi.org/10.1038/nj7322-467a). *Nature*, 468(7322), 467.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @day2011 — Cómo viven los investigadores el rechazo de sus manuscritos y qué les ayuda a seguir.
+
+## 1. El rechazo es lo normal
+
+En la investigación, la mayor parte de lo que se intenta no sale a la primera. Las revistas más citadas rechazan la gran mayoría de los manuscritos que reciben, muchas convocatorias financian a una minoría de solicitudes y las plazas son escasas. Sin embargo, el currículum solo muestra los éxitos, y eso alimenta la impresión de que a los demás todo les sale bien.
+
+@stefan2010 propuso escribir un **CV de fracasos**: la lista de becas no concedidas, artículos rechazados y plazas perdidas. Su argumento era sencillo: los éxitos son la parte visible de un iceberg de intentos, y ver la parte sumergida ayuda a quienes empiezan a no tomarse cada rechazo como un juicio sobre su valía.
+
+## Laboratorio: ¿cuántos intentos son normales? {#lab-i7-intentos}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Si cada envío tiene una probabilidad *p* de ser aceptado (independiente de los anteriores, una simplificación), ¿cuántos rechazos cabe esperar antes de un éxito? Mueve la probabilidad y el número de intentos.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof p_ok = rango("Probabilidad de éxito por intento", [0.05, 0.8], {step: 0.05, value: 0.25, formato: x => Math.round(x * 100) + " %"})
+viewof n_int = rango("Número de intentos", [1, 10], {step: 1, value: 4})
+```
+
+```{ojs}
+//| echo: false
+{
+  const alguno = 1 - (1 - p_ok) ** n_int, esp = 1 / p_ok;
+  const barras = Array.from({length: 10}, (_, k) => [k + 1, (1 - p_ok) ** k * p_ok]);
+  const max = Math.max(...barras.map(b => b[1]));
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<p>Probabilidad de al menos un éxito en ${n_int} ${n_int === 1 ? "intento" : "intentos"}: <strong>${Math.round(100 * alguno)} %</strong>.
+   De media, el primer éxito llega en el intento <strong>${esp.toFixed(1).replace(".", ",")}</strong>, es decir, tras unos ${Math.max(0, esp - 1).toFixed(1).replace(".", ",")} rechazos.</p>
+   <svg viewBox="0 0 440 150" width="100%" style="max-width:480px" role="img" aria-label="Probabilidad de que el primer éxito llegue en cada intento, del 1 al 10">
+   ${barras.map(([k, v]) => `<rect x="${20 + (k - 1) * 41}" y="${120 - v / max * 100}" width="30" height="${v / max * 100}" rx="3" fill="${k <= n_int ? "#2a78d6" : "#b9c7dc"}"/>
+     <text x="${35 + (k - 1) * 41}" y="138" font-size="10" text-anchor="middle" fill="currentColor">${k}</text>`).join("")}
+   </svg><p class="small">Cada barra: probabilidad de que el primer éxito llegue justo en ese intento. Con un 25 % por intento, encadenar tres rechazos seguidos ocurre en más del 40 % de los casos.</p>`;
+  return d;
+}
+```
+:::
+
+## 2. Procesar una evaluación negativa en tres fases
+
+Leer un informe de rechazo activa emociones intensas (decepción, enfado, vergüenza) que no conviene ignorar ni dejar que decidan. Una secuencia útil:
+
+```{dot}
+//| label: fig-i7-fases
+//| fig-cap: "Tres fases para procesar un rechazo: reaccionar, entender y decidir."
+//| fig-alt: "Tres cajas en secuencia: reaccionar (sentir sin responder, 24 a 48 horas), entender (releer y clasificar comentarios) y decidir (revisar, reenviar o reorientar)."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11];
+  edge [color="#45433f", fontname="Helvetica", fontsize=10];
+  a [label="1. Reaccionar\nsentir sin responder\n(24-48 h)", fillcolor="#fdf0e8"]; b [label="2. Entender\nreleer y clasificar"]; c [label="3. Decidir\nrevisar, reenviar\no reorientar", fillcolor="#eaf6ef"];
+  a -> b -> c;
+}
+```
+
+1. **Reaccionar**: permítete sentir la decepción. No respondas al editor ni tomes decisiones en caliente. Hablarlo con alguien de confianza ayuda (capítulo 6).
+2. **Entender**: al cabo de uno o dos días, relee el informe y clasifica cada comentario: ¿es un problema real que hay que resolver?, ¿un malentendido que revela que el texto no es claro?, ¿una preferencia del evaluador?
+3. **Decidir**: con la lista delante, elige entre revisar y reenviar a la misma revista (si se permite), mejorar y enviar a otra, o reorientar el trabajo.
+
+## 3. Cómo explicamos el fracaso
+
+Lo que nos decimos después de un rechazo influye en si volvemos a intentarlo. La psicología llama **atribución** a la explicación que damos a lo que nos pasa, y distingue tres dimensiones:
+
+| Dimensión | Atribución que paraliza | Atribución que ayuda |
+|---|---|---|
+| **Interna o externa** | «Es culpa mía, no valgo» | «Hay partes que puedo mejorar y otras que no dependían de mí» |
+| **Estable o variable** | «Siempre me pasa» | «Esta vez no salió; el próximo envío es otra oportunidad» |
+| **Global o específica** | «No sirvo para investigar» | «Este artículo necesita un análisis más sólido» |
+
+: Tres dimensiones de la atribución {#tbl-i7-atribucion}
+
+No se trata de culpar siempre a otros, sino de hacer atribuciones **específicas y variables**: identifican qué cambiar sin convertir un resultado en un juicio sobre la persona.
+
+::: {.callout-warning}
+## Cuando el perfeccionismo pesa
+El perfeccionismo que se centra en **evitar errores** y en la opinión de los demás se asocia a más malestar ante el rechazo y a retrasos («no lo envío hasta que esté perfecto»). Una pregunta útil: ¿qué nivel de calidad es **suficiente** para este objetivo? Un preprint, un congreso y una revista de referencia tienen exigencias distintas.
+:::
+
+## 4. Sostener la motivación
+
+- **Varios proyectos en distintas fases**: un rechazo pesa menos si hay otro trabajo avanzando.
+- **Metas de proceso, además de resultado**: «enviar dos artículos este año» depende de ti; «publicar dos artículos», no del todo.
+- **Registrar lo aprendido**: tras cada rechazo, anota una cosa que harás distinta. Con los meses, ese registro muestra progreso donde el CV solo mostraría fracasos.
+- **Compartir**: los grupos que hablan abiertamente de sus rechazos normalizan la experiencia y reducen el aislamiento.
+
+::: {.callout-important}
+## Si el malestar no remite
+Es normal sentirse mal durante unos días tras un rechazo importante. Si durante semanas te cuesta trabajar, dormir o disfrutar de otras cosas, habla con el servicio de atención psicológica de tu universidad o con tu médico (capítulo 4).
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Clasificar un informe de rechazo
+Una doctoranda recibe un rechazo con dos informes. Tras dejar pasar un día, copia cada comentario en una tabla:
+
+| Comentario | Tipo | Acción |
+|---|---|---|
+| «La muestra es pequeña para las conclusiones» | Problema real | Moderar las conclusiones y añadir un análisis de sensibilidad |
+| «No se entiende cómo se codificaron las respuestas» | Malentendido: el texto no es claro | Reescribir el apartado de método con un ejemplo |
+| «Habría preferido un enfoque cualitativo» | Preferencia del evaluador | Justificar la elección en una frase; no cambiar el diseño |
+| «El tema es poco relevante» | Opinión discutible | Reforzar en la introducción por qué importa, con datos |
+
+Con la tabla, el rechazo deja de ser un golpe difuso y se convierte en un plan de cuatro cambios. Envía la versión mejorada a otra revista en tres semanas.
+:::
+
+## Segundo caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Del «no sirvo» a una atribución específica
+Un investigador posdoctoral recibe el tercer «no» del año en una convocatoria. Su primer pensamiento: «Nunca me van a dar nada; no estoy hecho para esto» (interna, estable y global).
+
+Con ayuda de una colega revisa los tres informes y encuentra un patrón: los tres critican el plan de trabajo, no la idea. Reformula: «Mis propuestas tienen ideas valoradas, pero el plan de trabajo no convence; puedo aprender a planificarlo mejor» (específica y variable). Se apunta a un taller de redacción de propuestas y pide a alguien con proyectos financiados que revise su siguiente solicitud.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Reformula esta atribución para que sea específica y variable: «Me han rechazado el artículo porque no soy buena escribiendo».
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Los evaluadores no entendieron la contribución principal; tengo que explicarla mejor en la introducción y en el resumen». Señala algo concreto y que se puede cambiar.
+:::
+
+**Intermedio.** Escribe tu propio CV de fracasos de los últimos tres años (al menos cinco entradas). ¿Qué aprendiste de cada uno?
+
+::: {.webex-solution boton="Ver solución"}
+No hay una respuesta correcta. Lo habitual es descubrir que muchos «fracasos» llevaron a una versión mejor o a otra oportunidad. Si te sientes cómodo, compártelo con tu grupo.
+:::
+
+**Avanzado.** Toma un informe de evaluación negativo (tuyo o de un compañero, con permiso) y clasifica cada comentario como en el caso resuelto. Redacta un plan de cambios.
+
+::: {.webex-solution boton="Ver solución"}
+El plan debe distinguir lo que hay que cambiar (problemas reales y malentendidos) de lo que basta con justificar (preferencias), con una acción concreta por comentario.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-i7-atrib titulo="¿Atribución que paraliza o que ayuda?" categorias="Paraliza|Ayuda"}
+- «Siempre me rechazan, no tengo nivel» → Paraliza
+- «Este análisis no convenció; puedo probar otro modelo» → Ayuda
+- «La revista no era la adecuada para este tema» → Ayuda // Es externa y específica: sugiere elegir mejor la próxima.
+- «Nunca seré capaz de conseguir financiación» → Paraliza
+- «Me faltó explicar la contribución en el resumen» → Ayuda
+:::
+
+::: {.clasificar #ia-i7-coment titulo="Clasifica los comentarios de un informe" categorias="Problema real|Texto poco claro|Preferencia del evaluador"}
+- «Los resultados no se corresponden con la tabla 2» → Problema real
+- «No queda claro cómo se seleccionó la muestra» → Texto poco claro
+- «Yo habría usado otro marco teórico» → Preferencia del evaluador
+- «No se controla una variable que puede explicar el efecto» → Problema real
+:::
+
+::: {.escenario #ia-i7-correo titulo="Acabas de recibir el rechazo"}
+Son las 20:00 y llega el correo de la revista: rechazo, con un informe muy duro.
+
+### Primera reacción {#i7e-inicio}
+¿Qué haces?
+
+- [Responder al editor ahora explicando por qué el evaluador se equivoca](#i7e-responder)
+- [Cerrar el correo, contárselo a alguien y releer el informe dentro de dos días](#i7e-pausa)
+
+### Responder ya {#i7e-responder .final .mal}
+Una respuesta en caliente rara vez cambia la decisión y puede dañar tu relación con la revista. La emoción está decidiendo por ti.
+
+### Pausa {#i7e-pausa .final .bien}
+Das espacio a la emoción sin dejar que decida. Dentro de dos días podrás distinguir lo útil de lo injusto.
+:::
+
+## Reto evaluable {#reto-i7}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 7 · Tu relación con el rechazo
+1. Escribe tu CV de fracasos y, junto a cada entrada, lo que aprendiste.
+2. Analiza un rechazo reciente con las tres fases del apartado 2.
+3. Identifica tu atribución más frecuente y reformúlala.
+4. Diseña dos estrategias del apartado 4 que aplicarás el próximo trimestre.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Puedes omitir lo que prefieras no compartir. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. @stefan2010 propuso escribir un CV de {{< fitb "fracasos" ignorecase=true >}}
+2. Lo recomendable es responder al editor en cuanto llega el rechazo. {{< torf false >}}
+3. Si cada envío tiene un 25 % de éxito, encadenar varios rechazos seguidos es {{< mcq "muy raro" "*bastante frecuente" "imposible" >}}
+4. «Siempre me pasa» es una atribución {{< mcq "variable" "*estable" "específica" >}}
+5. Las atribuciones que más ayudan son específicas y {{< fitb "variables" "variable" ignorecase=true >}}
+6. Un comentario que revela que el texto no se entiende suele indicar que hay que {{< mcq "ignorarlo" "*reescribir esa parte con más claridad" "cambiar de tema" >}}
+7. Tener varios proyectos en distintas fases ayuda a amortiguar los rechazos. {{< torf true >}}
+8. ¿Qué diferencia una meta de proceso de una meta de resultado?
+
+{{< longmcq "Las de proceso son menos ambiciosas" "*Las de proceso dependen sobre todo de ti (enviar, escribir); las de resultado dependen también de otros (que te acepten)" "No hay diferencia" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Para hacer visible la parte sumergida del iceberg.
+- Mejor dejar pasar uno o dos días.
+- Con un 25 %, tres rechazos seguidos ocurren más del 40 % de las veces.
+- Supone que no va a cambiar.
+- Señalan algo concreto que se puede cambiar.
+- Si el evaluador no lo entendió, otros lectores tampoco.
+- Un rechazo pesa menos si hay otros trabajos avanzando.
+- Las metas de proceso mantienen la motivación cuando el resultado no depende solo de ti.
+:::

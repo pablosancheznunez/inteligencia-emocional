@@ -155,6 +155,12 @@ digraph {
 Ejemplo: «En la presentación de ayer (S), leíste las diapositivas durante veinte minutos (C) y noté que el público dejó de atender (I). ¿Te ayudaría ensayar juntos la próxima con menos texto en pantalla? (P)».
 :::
 
+**Intermedio.** Escribe una petición en el formato de la comunicación no violenta para un compañero que deja el laboratorio desordenado.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Esta semana he encontrado dos veces el material sin recoger (observación) y me he agobiado porque perdí media hora buscándolo (sentimiento); necesito poder empezar a trabajar a mi hora (necesidad). ¿Podemos dejarlo recogido al final del día? (petición)».
+:::
+
 **Avanzado.** Prepara y, si es posible, da una retroalimentación real con el modelo SCI; luego anota cómo fue y qué cambiarías.
 
 ::: {.webex-solution boton="Ver solución"}

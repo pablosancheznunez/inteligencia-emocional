@@ -147,6 +147,12 @@ digraph {
 Cambio cognitivo (reevaluación).
 :::
 
+**Intermedio.** Clasifica estas estrategias según el modelo de Gross: (a) no ir a una reunión que sabes que será tensa; (b) concentrarte en tu respiración durante la defensa; (c) pensar que la crítica mejora tu trabajo.
+
+::: {.webex-solution boton="Ver solución"}
+(a) Selección de la situación; (b) despliegue de la atención; (c) cambio cognitivo (reevaluación). Las estrategias tempranas y la reevaluación suelen funcionar mejor que suprimir la emoción ya desatada.
+:::
+
 **Avanzado.** Escribe tres planes si-entonces para una situación difícil que tengas en las próximas semanas, con al menos dos familias de estrategias.
 
 ::: {.webex-solution boton="Ver solución"}

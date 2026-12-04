@@ -142,6 +142,12 @@ digraph {
 La humanidad compartida (frente al aislamiento).
 :::
 
+**Intermedio.** Reescribe el pensamiento «Si no publico en esta revista, soy un fracaso» con el componente de humanidad compartida.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Casi todas las personas que investigan reciben rechazos en revistas de este nivel; que me rechacen no me hace diferente ni peor». Reconoce la dificultad sin convertirla en un juicio sobre ti.
+:::
+
 **Avanzado.** Escribe una respuesta autocompasiva a un pensamiento autocrítico frecuente tuyo con los tres componentes.
 
 ::: {.webex-solution boton="Ver solución"}

@@ -10,6 +10,9 @@ project:
   - moodle
   - sw.js
 book:
+  repo-url: https://github.com/pablosancheznunez/inteligencia-emocional
+  repo-branch: main
+  repo-actions: [edit, issue, source]
   title: Inteligencia emocional para la investigación
   subtitle: Comprender y regular las emociones, cuidar el bienestar y relacionarse mejor en la ciencia
   author:
@@ -45,6 +48,8 @@ book:
     - 04-bienestar.qmd
     - 05-autocompasion.qmd
     - 06-relaciones.qmd
+    - 07-rechazo.qmd
+    - 08-equipos-digital.qmd
   appendices:
   - 90-recursos.qmd
   - 94-laboratorio.qmd
@@ -54,6 +59,7 @@ lang: es
 crossref:
   chapters: false
 filters:
+- ficha.lua
 - webex
 - interactivos
 - glosario.lua
@@ -84,5 +90,6 @@ format:
     include-in-header:
     - laboratorio.html
     include-after-body:
+    - interfaz.html
     - accesibilidad.html
     - progreso.html

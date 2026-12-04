@@ -1,0 +1,223 @@
+---
+engine: markdown
+---
+
+# Capítulo 8. Emociones en equipo y en la comunicación digital {#sec-cap8}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Explicar qué es la seguridad psicológica y por qué favorece el aprendizaje de los equipos.
+- Reconocer cómo se transmiten las emociones en un grupo y en los mensajes escritos.
+- Escribir correos y mensajes que transmitan el tono que pretendes.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Seguridad psicológica](92-glosario.qmd#gl-seguridad) · [Contagio emocional](92-glosario.qmd#gl-contagio) · [Efecto de negatividad](92-glosario.qmd#gl-negatividad) · [Comunicación asíncrona](92-glosario.qmd#gl-asincrona)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Edmondson, A. (1999). [Psychological safety and learning behavior in work teams](https://doi.org/10.2307/2666999). *Administrative Science Quarterly*, 44(2), 350-383.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @byron2008 — Por qué los correos electrónicos se leen más negativos de lo que se escribieron.
+
+## 1. Seguridad psicológica
+
+@edmondson1999 definió la **seguridad psicológica** como la creencia compartida en un equipo de que se pueden asumir riesgos interpersonales: preguntar, admitir un error, proponer una idea poco madura o discrepar del responsable sin temor a quedar en ridículo o a sufrir represalias. En sus estudios, los equipos con más seguridad psicológica **aprendían más**: hablaban de los errores, pedían ayuda y probaban cosas nuevas.
+
+En un grupo de investigación, la falta de seguridad psicológica se nota en señales concretas: nadie pregunta en las reuniones, los errores en los datos se descubren tarde, las personas nuevas tardan meses en decir que no entienden un método. El capítulo 4 del libro *Estrategia y liderazgo en la investigación* muestra cómo este clima influye en los resultados del equipo.
+
+| Lo que reduce la seguridad | Lo que la aumenta |
+|---|---|
+| Ridiculizar una pregunta «básica» | Agradecer las preguntas, también las sencillas |
+| Buscar culpables tras un error | Analizar qué falló en el proceso |
+| Que el responsable hable siempre primero | Que el responsable pregunte primero y hable el último |
+| Interrumpir o descalificar ideas nuevas | Pedir explícitamente objeciones y riesgos |
+
+: Comportamientos que afectan a la seguridad psicológica {#tbl-i8-seguridad}
+
+## 2. Las emociones se contagian
+
+Las emociones no se quedan en quien las siente. En un grupo se transmiten por la expresión facial, el tono y la postura: es el **contagio emocional**. Quien coordina tiene un efecto especialmente grande: su nerviosismo antes de un plazo, o su calma, se extiende al resto. No se trata de fingir, sino de ser consciente de ese efecto y regular la propia emoción (capítulo 3) antes de una reunión difícil.
+
+```{dot}
+//| label: fig-i8-clima
+//| fig-cap: "Un ciclo que se refuerza: seguridad, aprendizaje y resultados."
+//| fig-alt: "Ciclo de cuatro pasos: seguridad psicológica, las personas hablan de errores y dudas, el equipo aprende y corrige a tiempo, mejores resultados y confianza, que vuelve a reforzar la seguridad."
+digraph {
+  bgcolor="white"; pad=0.2;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11];
+  edge [color="#45433f", fontname="Helvetica", fontsize=10];
+  s [label="Seguridad psicológica", fillcolor="#eaf6ef"]; h [label="Se habla de errores\ny dudas"]; a [label="El equipo aprende\ny corrige a tiempo"]; r [label="Mejores resultados\ny confianza"];
+  s -> h -> a -> r -> s;
+}
+```
+
+## 3. Emociones por escrito
+
+Gran parte de la colaboración científica ocurre por escrito y de forma **asíncrona**: correo, mensajería, comentarios en documentos compartidos. Sin la cara y la voz, el texto pierde información emocional. @byron2008 describió dos sesgos al leer correos:
+
+- **Efecto de neutralidad**: los mensajes con emoción positiva se leen como más neutros de lo que pretendía quien los escribió.
+- **Efecto de negatividad**: los mensajes neutros se leen como más negativos.
+
+Un «Revisa la tabla 3.» escrito con prisa puede leerse como un reproche. Algunas pautas:
+
+1. **Contexto antes de la petición**: «Gracias por el borrador. Antes de enviarlo, ¿puedes revisar la tabla 3? Creo que faltan dos columnas».
+2. **Explicita el tono si es ambiguo**: «Es una duda, no una crítica».
+3. **Evita absolutos y mayúsculas** («NUNCA», «otra vez»), que se leen como enfado.
+4. **Las conversaciones difíciles, en directo**: si un tema genera tensión, propón una llamada o una reunión breve.
+5. **Si un mensaje te molesta, espera** antes de responder y pregunta si lo has entendido bien.
+
+## Laboratorio: ¿cómo sonará tu mensaje? {#lab-i8-tono}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Escribe o pega un mensaje. El laboratorio señala rasgos que suelen hacer que un texto se lea más negativo de lo que pretendes. Es una ayuda orientativa, no un juez: solo tú conoces la relación con quien lo va a leer.
+
+```{ojs}
+//| echo: false
+{
+  const raiz = html`<div>
+    <label style="display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:.3rem">Tu mensaje
+      <textarea rows="5">Revisa la tabla 3. OTRA VEZ faltan los datos de 2023, siempre pasa lo mismo!!</textarea></label>
+    <div class="tono-salida" role="status" aria-live="polite" style="margin-top:.6rem"></div>
+  </div>`;
+  const ta = raiz.querySelector("textarea");
+  const pinta = () => {
+    const t = ta.value, avisos = [], bien = [];
+    if (/\b[A-ZÁÉÍÓÚÑ]{4,}\b/.test(t)) avisos.push("Hay palabras en mayúsculas: se leen como gritos.");
+    if (/!{2,}|\?{2,}/.test(t)) avisos.push("Varios signos de exclamación o interrogación seguidos transmiten enfado o impaciencia.");
+    const abs = (t.match(/\b(siempre|nunca|otra vez|todo el rato|jamás|nadie)\b/gi) || []);
+    if (abs.length) avisos.push(`Absolutos: ${[...new Set(abs.map(x => "«" + x.toLowerCase() + "»"))].join(", ")}. Generalizan y suenan a reproche.`);
+    if (!/^\s*(hola|buen[oa]s|querid[oa]|estimad[oa]|hi|hello|dear)/i.test(t)) avisos.push("No hay saludo. En un mensaje breve puede ser normal, pero sin él suena más seco.");
+    if (/\b(gracias|por favor|te agradezco|muchas gracias)\b/i.test(t)) bien.push("Incluye un agradecimiento o un «por favor».");
+    if (/^\s*(revisa|haz|cambia|corrige|manda|envía)\b/i.test(t)) avisos.push("Empieza con una orden. Añade contexto o una petición: «¿Puedes revisar…?».");
+    if (/\?/.test(t) && !/\?{2,}/.test(t)) bien.push("Contiene una pregunta: invita a responder.");
+    const nivel = avisos.length === 0 ? "lab-bien" : avisos.length <= 2 ? "lab-medio" : "lab-mal";
+    raiz.querySelector(".tono-salida").innerHTML =
+      `<p class="${nivel}" style="font-weight:600">${avisos.length === 0 ? "No se ven rasgos que endurezcan el tono." : avisos.length <= 2 ? "Puede leerse algo más duro de lo que pretendes." : "Es probable que se lea como un reproche."}</p>` +
+      (avisos.length ? `<ul>${avisos.map(a => `<li>${a}</li>`).join("")}</ul>` : "") +
+      (bien.length ? `<p class="small">A favor: ${bien.join(" ")}</p>` : "");
+  };
+  ta.addEventListener("input", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Reescribir un correo que podía romper una colaboración
+Una investigadora recibe, la víspera del envío de un artículo, una versión con errores en los datos. Su primer borrador:
+
+> «Esto no puede enviarse así. Los datos de la tabla 2 están MAL, como la última vez. Arréglalo hoy.»
+
+Antes de enviarlo, aplica las pautas del apartado 3:
+
+> «Hola, Marta: gracias por la versión. Revisando la tabla 2 he visto que los totales no coinciden con los del anexo (fila 4). ¿Puedes echarle un vistazo hoy? Así lo enviamos mañana como teníamos previsto. Si te viene mejor, lo miramos juntas en una llamada de diez minutos.»
+
+El segundo mensaje describe el problema con precisión, conserva la urgencia y ofrece ayuda. El error se corrige en una hora y la colaboración no se resiente.
+:::
+
+## Segundo caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Una reunión en la que nadie habla
+Un nuevo coordinador nota que en las reuniones de grupo solo hablan él y dos investigadores sénior. Prueba tres cambios durante un mes:
+
+1. **Habla el último**: abre cada punto con una pregunta y espera a que intervengan otros.
+2. **Ronda de riesgos**: al planificar, cada persona menciona un riesgo o una duda, empezando por las más nuevas.
+3. **Agradece los errores detectados**: cuando alguien encuentra un fallo en los datos, lo agradece en público.
+
+Al cabo de un mes, una doctoranda señala un problema en la codificación que habría invalidado un análisis. En la reunión de cierre, varias personas comentan que ahora se sienten más cómodas para preguntar.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Reescribe este mensaje para que suene menos negativo sin perder la petición: «¿Todavía no has mandado el borrador?».
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: «Hola, ¿qué tal va el borrador? Me vendría bien tenerlo el jueves para revisarlo antes de la reunión. Si necesitas más tiempo, dímelo y lo reorganizamos.»
+:::
+
+**Intermedio.** Observa una reunión de tu grupo: ¿quién habla, quién no, cómo se reaccionan los errores? Identifica dos señales de la tabla del apartado 1.
+
+::: {.webex-solution boton="Ver solución"}
+No hay una respuesta única. Fíjate sobre todo en lo que ocurre después de una pregunta o de un error: esa reacción enseña al grupo si es seguro hablar.
+:::
+
+**Avanzado.** Diseña tres prácticas concretas para mejorar la seguridad psicológica en un equipo que conozcas y cómo comprobarías si funcionan.
+
+::: {.webex-solution boton="Ver solución"}
+Las prácticas deben ser observables (por ejemplo, una ronda de riesgos en cada planificación) y la comprobación también (número de personas que intervienen, errores detectados antes, una breve encuesta anónima).
+:::
+
+## Actividades
+
+::: {.clasificar #ia-i8-seg titulo="¿Aumenta o reduce la seguridad psicológica?" categorias="Aumenta|Reduce"}
+- «Gracias por preguntarlo; seguro que más gente tenía la misma duda» → Aumenta
+- «Esto ya deberías saberlo a estas alturas» → Reduce
+- Analizar un error preguntando qué falló en el proceso → Aumenta
+- Que la persona responsable dé siempre su opinión antes que nadie → Reduce // Condiciona al resto.
+- Pedir explícitamente objeciones antes de decidir → Aumenta
+:::
+
+::: {.clasificar #ia-i8-correo titulo="¿Qué pauta aplica cada mensaje?" categorias="Contexto antes de la petición|Explicitar el tono|Pasar a una llamada"}
+- «Es solo una duda, no una crítica: ¿de dónde sale el dato de la fila 3?» → Explicitar el tono
+- «Gracias por el análisis. Antes de enviarlo, ¿puedes comprobar la semilla?» → Contexto antes de la petición
+- «Creo que por escrito nos estamos malinterpretando, ¿lo hablamos diez minutos?» → Pasar a una llamada
+:::
+
+## Reto evaluable {#reto-i8}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 8 · Clima de equipo y mensajes
+1. Analiza la seguridad psicológica de un equipo al que pertenezcas con la tabla del apartado 1.
+2. Propón tres prácticas para mejorarla.
+3. Elige tres mensajes que hayas enviado recientemente y revísalos con el laboratorio y las pautas del apartado 3.
+4. Reflexiona sobre un malentendido por escrito que hayas vivido: ¿qué lo provocó y qué lo habría evitado?
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La seguridad psicológica es la creencia compartida de que se pueden asumir riesgos {{< fitb "interpersonales" ignorecase=true >}}
+2. Según @edmondson1999, los equipos con más seguridad psicológica aprendían {{< mcq "menos" "*más" "igual" >}}
+3. Seguridad psicológica significa que nunca hay desacuerdos. {{< torf false >}}
+4. Que las emociones de una persona se transmitan al grupo se llama {{< mcq "empatía" "*contagio emocional" "regulación" >}}
+5. Según @byron2008, los correos neutros tienden a leerse como más {{< fitb "negativos" "negativo" ignorecase=true >}}
+6. Escribir en mayúsculas ayuda a que el mensaje se lea con más calma. {{< torf false >}}
+7. Las conversaciones que generan tensión conviene tenerlas {{< mcq "por correo, para dejar constancia" "*en directo o por llamada" "por mensajería" >}}
+8. ¿Qué puede hacer quien coordina para que hablen más personas en las reuniones?
+
+{{< longmcq "Hablar primero para orientar la conversación" "*Preguntar primero, hablar el último y agradecer las dudas y los errores detectados" "Evitar los temas difíciles" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Preguntar, admitir errores o discrepar.
+- Hablaban de errores y probaban cosas nuevas.
+- Permite discrepar sin miedo, que no es lo mismo.
+- Quien coordina tiene un efecto especialmente grande.
+- Efecto de negatividad.
+- Se leen como gritos.
+- La voz y la cara aportan la información emocional que falta por escrito.
+- Si quien coordina habla primero, condiciona al resto.
+:::

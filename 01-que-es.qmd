@@ -113,6 +113,12 @@ digraph {
 Percibir las emociones de otras personas.
 :::
 
+**Intermedio.** ¿Qué rama de la inteligencia emocional falla en quien reconoce que está enfadado pero responde al revisor con un correo hiriente?
+
+::: {.webex-solution boton="Ver solución"}
+La regulación: percibe la emoción, pero no gestiona cómo influye en su conducta. Las ramas son distintas: se puede ser bueno en una y no en otra.
+:::
+
 **Avanzado.** Analiza con las cuatro ramas una situación reciente de tu trabajo (puedes cambiar los detalles).
 
 ::: {.webex-solution boton="Ver solución"}

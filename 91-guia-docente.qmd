@@ -4,7 +4,7 @@ engine: markdown
 
 # Guía para el profesorado {#sec-guia}
 
-El libro sirve como manual de un taller de doctorado de unas 18-24 horas (seis sesiones) sobre competencias emocionales y bienestar en la investigación, o como lectura autónoma.
+El libro sirve como manual de un taller de doctorado de unas 24-32 horas (ocho sesiones) sobre competencias emocionales y bienestar en la investigación, o como lectura autónoma.
 
 ## Cuidados al impartir este contenido
 
@@ -20,7 +20,7 @@ Los temas de este libro pueden remover experiencias personales. Algunas recomend
 
 | Actividad | Peso orientativo |
 |---|---|
-| Retos evaluables (elegir 4 de 6), entregando solo la reflexión | 70 % |
+| Retos evaluables (elegir 5 de 8), entregando solo la reflexión | 70 % |
 | Autoevaluaciones | 10 % |
 | Participación (sin obligación de compartir experiencias personales) | 20 % |
 
@@ -48,3 +48,7 @@ python3 herramientas/pdf.py
 quarto render
 python3 herramientas/diapositivas.py
 ```
+
+## Editar y ampliar el libro
+
+Cada página tiene el enlace **Editar esta página** (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía [Cómo editar y ampliar el libro](https://github.com/pablosancheznunez/inteligencia-emocional/blob/main/COMO-EDITAR.md) explica dónde está cada cosa y cómo crear actividades nuevas copiando y adaptando ejemplos.

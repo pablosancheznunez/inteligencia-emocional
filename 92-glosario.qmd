@@ -119,3 +119,27 @@ Formato de retroalimentación: situación, comportamiento e impacto, seguido de 
 
 ### Estilos de conflicto {#gl-conflicto}
 Competir, colaborar, transigir, evitar y ceder (Thomas y Kilmann). → [Capítulo 6](06-relaciones.qmd)
+
+### Tasa de aceptación {#gl-aceptacion}
+Proporción de envíos (artículos, propuestas) que una revista o convocatoria acepta o financia. → [Capítulo 7](07-rechazo.qmd)
+
+### CV de fracasos {#gl-cv-fracasos}
+Lista de rechazos e intentos fallidos que hace visible la parte de la carrera que el currículum oculta (Stefan, 2010). → [Capítulo 7](07-rechazo.qmd)
+
+### Atribución {#gl-atribucion}
+Explicación que una persona da a lo que le ocurre: interna o externa, estable o variable, global o específica. → [Capítulo 7](07-rechazo.qmd)
+
+### Resiliencia {#gl-resiliencia}
+Capacidad de recuperarse y seguir adelante tras dificultades o fracasos. → [Capítulo 7](07-rechazo.qmd)
+
+### Seguridad psicológica {#gl-seguridad}
+Creencia compartida en un equipo de que se pueden asumir riesgos interpersonales sin temor a represalias (Edmondson, 1999). → [Capítulo 8](08-equipos-digital.qmd)
+
+### Contagio emocional {#gl-contagio}
+Transmisión de emociones entre personas de un grupo a través de la expresión, el tono o la postura. → [Capítulo 8](08-equipos-digital.qmd)
+
+### Efecto de negatividad {#gl-negatividad}
+Tendencia a leer los mensajes escritos neutros como más negativos de lo que pretendía quien los escribió. → [Capítulo 8](08-equipos-digital.qmd)
+
+### Comunicación asíncrona {#gl-asincrona}
+Comunicación en la que emisor y receptor no coinciden en el tiempo, como el correo o los comentarios en documentos. → [Capítulo 8](08-equipos-digital.qmd)
