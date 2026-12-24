@@ -1,0 +1,228 @@
+---
+engine: markdown
+---
+
+# Capítulo 9. Motivación, procrastinación y escritura académica {#sec-cap9}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Comprender la procrastinación como un problema de regulación emocional y no de pereza.
+- Usar la teoría de la autodeterminación y la ecuación de la motivación temporal para diagnosticar por qué se atasca una tarea.
+- Construir hábitos de escritura académica sostenibles: sesiones breves y regulares, metas de proceso y apoyo social.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Procrastinación](92-glosario.qmd#gl-procrastinacion) · [Motivación intrínseca](92-glosario.qmd#gl-intrinseca) · [Teoría de la autodeterminación](92-glosario.qmd#gl-autodeterminacion) · [Ecuación de la motivación temporal](92-glosario.qmd#gl-tmt) · [Meta de proceso](92-glosario.qmd#gl-meta-proceso)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Sirois, F.; Pychyl, T. (2013). [Procrastination and the priority of short-term mood regulation: Consequences for future self](https://doi.org/10.1111/spc3.12011). *Social and Personality Psychology Compass*, 7(2), 115-127.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @steel2007 — Metaanálisis sobre las causas de la procrastinación y la ecuación de la motivación temporal.
+- @ryan2000 — La teoría de la autodeterminación: autonomía, competencia y vinculación como bases de la motivación.
+
+## 1. Procrastinar no es ser vago
+
+Procrastinar es **retrasar voluntariamente** una tarea que pensamos hacer, aun sabiendo que el retraso nos perjudicará. @sirois2013 lo explican como un fallo de **regulación emocional** (capítulo 3): la tarea despierta emociones desagradables (aburrimiento, ansiedad, inseguridad, miedo a no estar a la altura) y la evitamos para sentirnos mejor **ahora**, a costa de nuestro yo futuro. Por eso la procrastinación es tan frecuente en tareas largas, ambiguas y evaluadas, como escribir una tesis o un artículo.
+
+```{dot}
+//| label: fig-c9-ciclo
+//| fig-cap: "El ciclo de la procrastinación: el alivio inmediato refuerza la evitación."
+//| fig-alt: "Ciclo de cinco pasos: tarea que genera emociones desagradables, evitación, alivio inmediato, culpa y presión creciente, y más emociones desagradables ante la tarea, que vuelve al principio."
+digraph {
+  bgcolor="white"; pad=0.2; layout=circo;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f"];
+  a [label="Tarea que genera\nemociones desagradables"]; b [label="Evitación\n(correo, redes, otras tareas)"]; c [label="Alivio inmediato", fillcolor="#fff7e0"]; d [label="Culpa y presión\ncreciente", fillcolor="#fdecea"]; e [label="La tarea parece\naún más difícil"];
+  a -> b -> c -> d -> e -> a;
+}
+```
+
+Entenderlo así cambia las soluciones: no se trata de «más disciplina», sino de **hacer la tarea menos amenazante** y de tolerar el malestar del comienzo. Tratarse con autocompasión después de procrastinar (capítulo 5) reduce la procrastinación siguiente; la autocrítica dura la aumenta.
+
+## 2. La ecuación de la motivación temporal
+
+@steel2007 integró décadas de investigación en una fórmula sencilla:
+
+$$
+\text{Motivación} = \frac{\text{Expectativa} \times \text{Valor}}{\text{Impulsividad} \times \text{Demora}}
+$$
+
+- **Expectativa**: cuánto confías en poder hacerlo bien.
+- **Valor**: cuánto te importa o te gusta la tarea.
+- **Impulsividad**: tu sensibilidad a las distracciones.
+- **Demora**: cuánto falta para la recompensa o la fecha límite.
+
+Cada término sugiere una palanca: aumentar la expectativa (dividir la tarea en pasos alcanzables), el valor (conectarla con lo que te importa), reducir la impulsividad (quitar distracciones) y acortar la demora (metas intermedias con fecha).
+
+## Laboratorio: ¿por qué se atasca tu tarea? {#lab-c9-tmt}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Piensa en una tarea que estás retrasando y valora cada término de 1 a 10. El laboratorio estima tu motivación relativa e identifica la palanca con más margen.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof t_exp = rango("Expectativa: confío en poder hacerla bien", [1, 10], {value: 4})
+viewof t_val = rango("Valor: me importa o me interesa", [1, 10], {value: 7})
+viewof t_imp = rango("Impulsividad: me distraigo con facilidad", [1, 10], {value: 7})
+viewof t_dem = rango("Demora: la fecha límite o la recompensa están lejos", [1, 10], {value: 8})
+```
+
+```{ojs}
+//| echo: false
+{
+  const m = (t_exp * t_val) / (t_imp * t_dem), ref = 1;
+  const pal = [
+    ["expectativa", (10 - t_exp) / 9, "Divide la tarea en pasos de 25 minutos que sepas hacer; empieza por el más fácil."],
+    ["valor", (10 - t_val) / 9, "Escribe en una frase por qué esta tarea importa para tu proyecto o para alguien; combínala con algo agradable."],
+    ["impulsividad", (t_imp - 1) / 9, "Quita las distracciones antes de empezar: móvil en otra habitación, bloqueador de webs, una sola ventana."],
+    ["demora", (t_dem - 1) / 9, "Acerca la meta: un plazo intermedio con fecha y alguien a quien enseñar el avance."]
+  ].sort((a, b) => b[1] - a[1]);
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<p>Motivación relativa: <strong>${m.toFixed(2).replace(".", ",")}</strong> <span class="${m >= 1 ? "lab-bien" : m >= 0.5 ? "lab-medio" : "lab-mal"}">${m >= 1 ? "· suficiente para arrancar" : m >= 0.5 ? "· cuesta arrancar" : "· muy probable que la sigas aplazando"}</span></p>
+    <p>Palanca con más margen: <strong>${pal[0][0]}</strong>. ${pal[0][2]}</p>
+    <p class="small">El valor numérico es orientativo: la fórmula sirve para pensar qué cambiar, no para medir.</p>`;
+  return d;
+}
+```
+:::
+
+## 3. Motivación de calidad: autonomía, competencia y vinculación
+
+No toda motivación es igual. La **teoría de la autodeterminación** [@ryan2000] distingue la motivación **intrínseca** (hacer algo porque interesa o satisface) de la **extrínseca**, que va desde la controlada (por presión, culpa o miedo) hasta la autónoma (porque valoras su resultado). La motivación autónoma se asocia con más persistencia, mejor rendimiento y más bienestar, y depende de tres necesidades psicológicas:
+
+| Necesidad | Qué significa | Cómo cuidarla al escribir una tesis |
+|---|---|---|
+| **Autonomía** | Sentir que eliges lo que haces | Decidir tú el orden de las tareas y el horario de escritura |
+| **Competencia** | Sentir que eres capaz y progresas | Metas pequeñas y visibles; registrar lo avanzado |
+| **Vinculación** | Sentirte conectado con otras personas | Grupos de escritura, compartir borradores, celebrar avances |
+
+: Las tres necesidades de la teoría de la autodeterminación {#tbl-c9-necesidades}
+
+El entorno del doctorado puede frustrar las tres: plazos impuestos, evaluación constante y trabajo solitario. Por eso la dirección de tesis (capítulo 8 de *Estrategia y liderazgo*) y la organización del grupo influyen tanto en la motivación.
+
+## 4. Escribir sin esperar a la inspiración
+
+La escritura académica es la tarea que más se procrastina en investigación. Las estrategias con más apoyo coinciden en una idea: escribir **poco y a menudo** funciona mejor que los atracones antes de una fecha límite.
+
+- **Sesiones breves y regulares**: 30-60 minutos diarios, a la misma hora, antes de abrir el correo.
+- **Metas de proceso**, no de resultado: «escribir 45 minutos en la discusión» en lugar de «terminar la discusión».
+- **Separar escribir de corregir**: el primer borrador puede ser malo; se mejora después.
+- **Empezar por lo fácil**: un párrafo de métodos, el título de una figura, una lista de ideas.
+- **Registrar el avance** (palabras o minutos) para alimentar la sensación de competencia.
+- **Escribir con otros**: grupos de escritura en silencio, presenciales o en línea, y compromisos semanales con un compañero.
+- **Plan si-entonces** (capítulo 3): «Si son las 9:00 y estoy en el despacho, entonces abro el documento de la tesis antes que el correo».
+
+::: {.callout-tip}
+## Cuando el bloqueo es miedo
+Si al abrir el documento aparece «esto no es suficientemente bueno», es el síndrome del impostor (capítulo 5) o el perfeccionismo. Recuerda que un borrador no se evalúa, que todos los textos publicados pasaron por versiones malas y que un texto imperfecto se puede mejorar; uno que no existe, no.
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Tres meses sin escribir el capítulo de discusión
+Un doctorando de cuarto año lleva tres meses sin avanzar en la discusión de su tesis. Cada mañana revisa referencias «para estar seguro» y deja la escritura para la tarde, cuando está cansado.
+
+1. **Diagnóstico con la ecuación**: expectativa baja (no sabe cómo empezar), valor alto, impulsividad alta (correo y redes), demora alta (el depósito es dentro de ocho meses).
+2. **Expectativa**: divide la discusión en seis párrafos con una frase-resumen cada uno; el primer día solo escribe esas seis frases.
+3. **Impulsividad**: escribe de 9:00 a 9:45 con el correo cerrado y el móvil fuera del despacho.
+4. **Demora**: acuerda con su directora enviarle un párrafo cada viernes.
+5. **Vinculación**: se une a un grupo de escritura en línea dos mañanas por semana.
+6. **Autocompasión** los días que no lo consigue: «Hoy no he escrito; mañana a las 9:00 vuelvo a intentarlo».
+
+En seis semanas tiene un borrador completo de la discusión.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Escribe una meta de proceso y un plan si-entonces para tu tarea de escritura de esta semana.
+
+::: {.webex-solution boton="Ver solución"}
+Ejemplo: «Escribiré 40 minutos en la introducción el lunes, el miércoles y el viernes. Si son las 9:00 y llego al despacho, entonces abro el documento antes que el correo». La meta indica tiempo y tarea, no un resultado.
+:::
+
+**Intermedio.** Durante dos semanas, registra cada día los minutos de escritura y una palabra para tu estado emocional al empezar. ¿Qué patrones observas?
+
+::: {.webex-solution boton="Ver solución"}
+Busca relaciones entre emociones y retrasos (por ejemplo, la ansiedad antes de escribir resultados) y entre horario y productividad. Usa el patrón para elegir el momento del día y el tipo de tarea con que empezar.
+:::
+
+**Avanzado.** Analiza tu entorno de trabajo con las tres necesidades de la teoría de la autodeterminación y propón un cambio para cada una que dependa de ti.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: autonomía, elegir tú el orden de las tareas de la semana; competencia, una lista de logros semanal; vinculación, una sesión mensual de lectura de borradores con compañeros. Comenta los que no dependen de ti con tu director o directora.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c9-palanca titulo="¿Sobre qué término de la ecuación actúa?" categorias="Expectativa|Valor|Impulsividad|Demora"}
+- Dividir el capítulo en tareas de 30 minutos → Expectativa
+- Poner el móvil en otra habitación mientras escribes → Impulsividad
+- Comprometerte a enviar un borrador el viernes → Demora
+- Recordar para qué sirve tu investigación y a quién ayuda → Valor
+- Bloquear las redes sociales en el ordenador → Impulsividad
+:::
+
+::: {.clasificar #ia-c9-meta titulo="¿Meta de proceso o de resultado?" categorias="Proceso|Resultado"}
+- Escribir 45 minutos cada mañana → Proceso
+- Terminar el artículo este mes → Resultado
+- Dedicar dos sesiones semanales a revisar la bibliografía → Proceso
+- Que me acepten el artículo → Resultado
+:::
+
+## Reto evaluable {#reto-c9}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 9 · Tu plan de escritura
+1. Elige una tarea de escritura que estés retrasando y analízala con la ecuación de la motivación temporal (laboratorio).
+2. Diseña un plan de cuatro semanas con sesiones breves, metas de proceso y un plan si-entonces.
+3. Aplícalo y registra minutos, avance y emociones.
+4. Escribe una reflexión de una página: qué funcionó, qué no y qué ajustarás.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd), entregando solo la reflexión. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Según Sirois y Pychyl, la procrastinación es sobre todo un problema de {{< mcq "gestión del tiempo" "*regulación emocional" "pereza" >}}
+2. Tratarse con dureza después de procrastinar reduce la procrastinación futura. {{< torf false >}}
+3. En la ecuación de Steel, la motivación disminuye cuando aumenta la {{< mcq "expectativa" "*demora" "valoración" >}}
+4. Las tres necesidades de la teoría de la autodeterminación son autonomía, competencia y {{< fitb "vinculación" "vinculacion" "relación" ignorecase=true >}}
+5. «Escribir 40 minutos cada mañana» es una meta de {{< fitb "proceso" ignorecase=true >}}
+6. Escribir en atracones antes de la fecha límite es la estrategia más eficaz a largo plazo. {{< torf false >}}
+7. Separar la escritura del primer borrador de su corrección ayuda a empezar. {{< torf true >}}
+8. ¿Qué estrategia aumenta la expectativa ante una tarea difícil?
+
+{{< longmcq "Esperar a sentirse inspirado" "*Dividirla en pasos pequeños y alcanzables" "Alejar la fecha límite" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Se evita la tarea para aliviar el malestar inmediato.
+- La autocompasión la reduce.
+- Una recompensa lejana motiva menos.
+- *Relatedness*, a veces traducida como relación.
+- Depende de ti, no del resultado.
+- Las sesiones breves y regulares funcionan mejor.
+- El perfeccionismo bloquea el comienzo.
+- Cada paso parece alcanzable.
+:::

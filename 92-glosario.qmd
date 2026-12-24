@@ -143,3 +143,33 @@ Tendencia a leer los mensajes escritos neutros como más negativos de lo que pre
 
 ### Comunicación asíncrona {#gl-asincrona}
 Comunicación en la que emisor y receptor no coinciden en el tiempo, como el correo o los comentarios en documentos. → [Capítulo 8](08-equipos-digital.qmd)
+
+### Procrastinación {#gl-procrastinacion}
+Retraso voluntario de una tarea prevista aun sabiendo que el retraso perjudicará; se explica sobre todo como un fallo de regulación emocional. → [Capítulo 9](09-motivacion.qmd)
+
+### Motivación intrínseca {#gl-intrinseca}
+Motivación por el interés o la satisfacción que produce la propia actividad. → [Capítulo 9](09-motivacion.qmd)
+
+### Teoría de la autodeterminación {#gl-autodeterminacion}
+Teoría de Ryan y Deci según la cual la motivación autónoma depende de satisfacer las necesidades de autonomía, competencia y vinculación. → [Capítulo 9](09-motivacion.qmd)
+
+### Ecuación de la motivación temporal {#gl-tmt}
+Modelo de Steel: la motivación aumenta con la expectativa y el valor y disminuye con la impulsividad y la demora de la recompensa. → [Capítulo 9](09-motivacion.qmd)
+
+### Meta de proceso {#gl-meta-proceso}
+Meta que describe una conducta que depende de uno (escribir 40 minutos) en lugar de un resultado (terminar el capítulo). → [Capítulo 9](09-motivacion.qmd)
+
+### Intolerancia a la incertidumbre {#gl-intolerancia}
+Tendencia a vivir lo desconocido como amenazante e insoportable, asociada a la preocupación y la evitación. → [Capítulo 10](10-incertidumbre.qmd)
+
+### Círculo de control {#gl-circulo}
+Herramienta que separa lo que una persona controla, lo que puede influir y lo que no controla, para orientar su energía. → [Capítulo 10](10-incertidumbre.qmd)
+
+### Teoría del aprendizaje por casualidad {#gl-casualidad}
+Teoría de Krumboltz que propone aprovechar los acontecimientos imprevistos de la carrera con curiosidad, persistencia, flexibilidad, optimismo y riesgo. → [Capítulo 10](10-incertidumbre.qmd)
+
+### Experimento de carrera {#gl-experimento-carrera}
+Prueba de bajo coste (entrevista informativa, estancia, curso) para explorar una opción profesional antes de decidir. → [Capítulo 10](10-incertidumbre.qmd)
+
+### Competencias transferibles {#gl-transferibles}
+Capacidades útiles en distintos sectores, como el análisis, la escritura o la gestión de proyectos. → [Capítulo 10](10-incertidumbre.qmd)

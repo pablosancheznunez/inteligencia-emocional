@@ -1,0 +1,233 @@
+---
+engine: markdown
+---
+
+# Capítulo 10. Incertidumbre y decisiones de carrera {#sec-cap10}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Reconocer cómo afecta la incertidumbre de la carrera investigadora a las emociones y a las decisiones.
+- Distinguir lo que depende de ti, lo que puedes influir y lo que no, y actuar en consecuencia.
+- Explorar opciones de carrera dentro y fuera de la academia con pequeños experimentos y sin vivirlas como un fracaso.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Intolerancia a la incertidumbre](92-glosario.qmd#gl-intolerancia) · [Círculo de control](92-glosario.qmd#gl-circulo) · [Teoría del aprendizaje por casualidad](92-glosario.qmd#gl-casualidad) · [Experimento de carrera](92-glosario.qmd#gl-experimento-carrera) · [Competencias transferibles](92-glosario.qmd#gl-transferibles)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Krumboltz, J. D. (2009). [The happenstance learning theory](https://doi.org/10.1177/1069072708328861). *Journal of Career Assessment*, 17(2), 135-154.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @carleton2016 — La intolerancia a la incertidumbre como factor común de la ansiedad.
+- @hayter2019 — Qué lleva a los investigadores posdoctorales a pasar a carreras fuera de la universidad.
+
+## 1. Una carrera llena de incertidumbre
+
+Contratos temporales, convocatorias con tasas de éxito bajas, evaluaciones cuyos criterios cambian, movilidad obligada y pocas plazas estables: la carrera investigadora tiene una dosis de incertidumbre mayor que muchas otras. No es un fallo personal sentir ansiedad ante ella; es una respuesta comprensible a una situación objetivamente incierta.
+
+@carleton2016 describe la **intolerancia a la incertidumbre** como la tendencia a vivir lo desconocido como amenazante e insoportable. Quien la tiene alta tiende a dos reacciones poco útiles: **preocuparse** sin parar (dar vueltas a escenarios sin llegar a decisiones) o **evitar** decidir (aplazar la elección hasta que otros, o los plazos, decidan por ti). Ambas alivian a corto plazo y empeoran las cosas a largo plazo, como la procrastinación (capítulo 9).
+
+## 2. Lo que controlas, lo que influyes y lo que no
+
+Una herramienta sencilla para la preocupación es separar los asuntos en tres círculos:
+
+```{dot}
+//| label: fig-c10-circulos
+//| fig-cap: "Tres círculos: dónde poner la energía ante la incertidumbre."
+//| fig-alt: "Tres zonas concéntricas. En el centro, lo que controlas (tu plan de publicaciones, tu red, tus competencias). Alrededor, lo que puedes influir (las decisiones de una comisión, a través de un buen currículo; la opinión de tu dirección). Fuera, lo que no controlas (el número de plazas, los criterios de las convocatorias, la economía)."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#1a4d8f"];
+  edge [color="#45433f"];
+  c [label="Controlas\ntu plan de trabajo, tus\ncompetencias, tu red", fillcolor="#eaf6ef"];
+  i [label="Influyes\nla valoración de tu currículo,\nlo que saben de ti", fillcolor="#fff7e0"];
+  n [label="No controlas\nnúmero de plazas, criterios\nde las convocatorias", fillcolor="#fdecea"];
+  c -> i [label="actuar"]; i -> n [label="aceptar", style=dashed];
+}
+```
+
+- En lo que **controlas**: actuar y planificar.
+- En lo que **influyes**: preparar y comunicar bien (tu currículo, tus solicitudes, tu red).
+- En lo que **no controlas**: informarte lo justo, aceptar y preparar alternativas.
+
+## Laboratorio: ordena tus preocupaciones {#lab-c10-circulos}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador; lo que escribes no sale de él
+:::
+
+Escribe tus preocupaciones sobre la carrera (una por línea) y elige en qué círculo está cada una. El laboratorio te devuelve un plan: qué hacer con cada grupo.
+
+```{ojs}
+//| echo: false
+{
+  const ejemplos = ["No sé si me renovarán el contrato", "No he publicado aún el artículo de la tesis", "Hay muy pocas plazas en mi área", "No conozco a nadie en otros países"];
+  const raiz = html`<div><label for="c10-preoc" class="form-label">Tus preocupaciones (una por línea)</label>
+    <textarea id="c10-preoc" class="form-control" rows="4">${ejemplos.join("\n")}</textarea>
+    <div class="c10-lista" style="margin-top:.6rem"></div>
+    <div role="status" aria-live="polite" class="c10-plan" style="margin-top:.6rem"></div></div>`;
+  const opciones = [["c", "Controlo"], ["i", "Influyo"], ["n", "No controlo"]];
+  const inicial = ["i", "c", "n", "c"];
+  let estado = {};
+  const pintaLista = () => {
+    const lineas = raiz.querySelector("textarea").value.split("\n").map(s => s.trim()).filter(Boolean);
+    raiz.querySelector(".c10-lista").innerHTML = lineas.map((l, k) => {
+      const v = estado[l] ?? inicial[k] ?? "c"; estado[l] = v;
+      return `<div style="display:flex;gap:.5rem;align-items:center;margin:.25rem 0"><label for="c10-s${k}" style="flex:1">${l.replace(/[<>&]/g, "")}</label>
+        <select id="c10-s${k}" data-l="${encodeURIComponent(l)}" class="form-select form-select-sm" style="width:auto">${opciones.map(([c, t]) => `<option value="${c}" ${v === c ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
+    }).join("");
+    pintaPlan(lineas);
+  };
+  const pintaPlan = lineas => {
+    const g = {c: [], i: [], n: []};
+    lineas.forEach(l => g[estado[l]].push(l.replace(/[<>&]/g, "")));
+    const bloque = (t, xs, consejo, cls) => xs.length ? `<p class="${cls}"><strong>${t} (${xs.length})</strong>: ${consejo}</p><ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+    raiz.querySelector(".c10-plan").innerHTML =
+      bloque("Controlas", g.c, "define una acción concreta con fecha para cada una.", "lab-bien") +
+      bloque("Influyes", g.i, "decide qué puedes preparar o comunicar para mejorar las probabilidades.", "lab-medio") +
+      bloque("No controlas", g.n, "infórmate lo justo, prepara una alternativa y suelta la rumiación.", "lab-mal");
+  };
+  raiz.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") pintaLista(); });
+  raiz.addEventListener("change", e => { if (e.target.tagName === "SELECT") { estado[decodeURIComponent(e.target.dataset.l)] = e.target.value; pintaPlan(raiz.querySelector("textarea").value.split("\n").map(s => s.trim()).filter(Boolean)); } });
+  pintaLista();
+  return raiz;
+}
+```
+:::
+
+## 3. Planificar sin poder prever: la casualidad planificada
+
+Las teorías clásicas de la orientación profesional suponían que uno elige una carrera ajustando sus rasgos a una profesión y sigue un plan. @krumboltz2009 observó que la mayoría de las trayectorias reales dependen de **acontecimientos imprevistos**: una conversación en un congreso, una convocatoria que aparece, un proyecto que se cruza. Su **teoría del aprendizaje por casualidad** propone no intentar eliminar la incertidumbre, sino **aprovecharla**:
+
+- Mantener la **curiosidad** y explorar oportunidades de aprendizaje.
+- **Persistir** a pesar de los obstáculos.
+- Ser **flexible** y cambiar de plan cuando aparece algo mejor.
+- Mantener el **optimismo** realista: ver las oportunidades como posibles y alcanzables.
+- Asumir **riesgos** razonables aunque el resultado no esté garantizado.
+
+En la práctica, en lugar de un único plan, conviene tener varias **opciones abiertas** y hacer pequeños **experimentos de carrera** para probarlas antes de decidir.
+
+## 4. Carreras dentro y fuera de la academia
+
+Solo una parte de quienes se doctoran consigue un puesto académico estable; muchas personas desarrollan carreras de investigación o con alto contenido científico fuera de la universidad: centros tecnológicos, empresas, administraciones públicas, gestión de la investigación, bibliotecas y archivos, edición científica, divulgación, consultoría. @hayter2019 encontraron que la transición a carreras no académicas se relaciona con las expectativas sobre el mercado académico, la experiencia previa con la industria y las redes de contactos, y que la falta de información y de apoyo de los mentores la dificulta.
+
+Cambiar de sector **no es un fracaso**. Las competencias del doctorado (análisis, gestión de proyectos, escritura, resolución de problemas complejos, aprender rápido) son **transferibles**; el reto es reconocerlas y explicarlas en otro lenguaje.
+
+| Experimento de carrera | Qué te permite comprobar | Coste |
+|---|---|---|
+| Entrevista informativa con alguien que trabaja en otro sector | Cómo es el trabajo real, qué se valora | Una hora |
+| Estancia o prácticas en una empresa o administración | Si te gusta el ritmo y el tipo de problemas | Semanas o meses |
+| Proyecto con un socio no académico (capítulo 10 de *Estrategia y liderazgo*) | Si te motiva la aplicación directa | Variable |
+| Formación breve en una competencia nueva (gestión de proyectos, ciencia de datos) | Tu interés y tu facilidad | Horas o semanas |
+| Voluntariado o colaboración en divulgación o gestión de la investigación | Si disfrutas del trabajo de apoyo a la ciencia | Horas a la semana |
+
+: Experimentos de carrera de bajo coste {#tbl-c10-experimentos}
+
+::: {.callout-important}
+## Si la incertidumbre te desborda
+Cuando la preocupación por el futuro te impide dormir, concentrarte o disfrutar de casi nada durante semanas, no es solo una cuestión de estrategia. Habla con alguien de confianza y busca apoyo profesional: los servicios de atención psicológica de la universidad existen para esto (capítulo 4).
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Una posdoctoral ante el final de su contrato
+Le quedan diez meses de contrato y no sabe si seguir en la academia.
+
+1. **Círculos**: controla su plan de publicaciones y su red; influye en la valoración de sus solicitudes; no controla el número de plazas.
+2. **Opciones abiertas**: una ayuda posdoctoral competitiva, un puesto en un centro tecnológico y la gestión de la investigación en una universidad.
+3. **Experimentos**: tres entrevistas informativas (una por opción) y un curso breve de gestión de proyectos europeos.
+4. **Acciones con fecha**: enviar la solicitud posdoctoral en marzo, actualizar un currículo no académico en abril, pedir a su mentora que la presente a dos contactos.
+5. **Regulación emocional**: reserva media hora semanal para «preocuparse con método» (revisar el plan) y evita rumiar el resto de la semana.
+
+Cuando sale la resolución de la ayuda (denegada), ya tiene una oferta del centro tecnológico que había explorado.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Haz una lista de diez competencias que has desarrollado en tu investigación y tradúcelas al lenguaje de un sector no académico.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo, «escribir artículos» → «redactar informes técnicos claros para distintos públicos»; «revisar la literatura» → «sintetizar información compleja para la toma de decisiones»; «coordinar una encuesta» → «gestión de proyectos y de datos».
+:::
+
+**Intermedio.** Prepara y realiza una entrevista informativa de 30 minutos con alguien que trabaje en otro sector con un doctorado.
+
+::: {.webex-solution boton="Ver solución"}
+Preguntas útiles: cómo llegó a ese puesto, cómo es un día normal, qué competencias de su doctorado usa, qué le falta a quien llega desde la academia y a quién más recomendaría conocer. Agradece y mantén el contacto.
+:::
+
+**Avanzado.** Diseña tres escenarios de carrera a cinco años (académico, mixto y no académico) con lo que necesitarías hacer este año para mantener cada uno abierto.
+
+::: {.webex-solution boton="Ver solución"}
+Busca acciones que sirvan a varios escenarios a la vez (una competencia demandada en todos, una red diversa, un proyecto con socios externos). Revisa el plan cada seis meses con la información nueva.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c10-circulo titulo="¿En qué círculo está?" categorias="Controlas|Influyes|No controlas"}
+- Cuántas plazas convoca el ministerio este año → No controlas
+- Cuántas horas semanales dedicas a escribir → Controlas
+- La valoración de tu solicitud por la comisión → Influyes
+- Los criterios de evaluación de una agencia → No controlas
+- Con quién hablas en el próximo congreso → Controlas
+:::
+
+::: {.clasificar #ia-c10-respuesta titulo="¿Respuesta útil o poco útil ante la incertidumbre?" categorias="Útil|Poco útil"}
+- Revisar cada noche todos los escenarios posibles sin decidir nada → Poco útil
+- Hacer una entrevista informativa con alguien de otro sector → Útil
+- Esperar a que se resuelva la convocatoria para pensar alternativas → Poco útil
+- Mantener dos o tres opciones abiertas con acciones concretas → Útil
+:::
+
+## Reto evaluable {#reto-c10}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 10 · Tu mapa de opciones
+1. Ordena tus preocupaciones de carrera con el laboratorio de los tres círculos.
+2. Define tres opciones de carrera y un experimento de bajo coste para cada una.
+3. Realiza al menos uno de los experimentos (por ejemplo, una entrevista informativa).
+4. Escribe una reflexión de una página sobre qué aprendiste y cómo ha cambiado tu forma de ver la incertidumbre.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd), entregando solo la reflexión. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La tendencia a vivir lo desconocido como amenazante e insoportable se llama intolerancia a la {{< fitb "incertidumbre" ignorecase=true >}}
+2. Preocuparse mucho por el futuro conduce siempre a mejores decisiones. {{< torf false >}}
+3. Ante lo que no controlas, lo más útil es {{< mcq "rumiar todos los escenarios" "*informarte lo justo y preparar alternativas" "ignorarlo por completo" >}}
+4. Según Krumboltz, la mayoría de las trayectorias profesionales dependen de acontecimientos {{< mcq "planificados" "*imprevistos" "hereditarios" >}}
+5. Una entrevista informativa es un ejemplo de experimento de {{< fitb "carrera" ignorecase=true >}} de bajo coste
+6. Dejar la academia es un fracaso profesional. {{< torf false >}}
+7. Las competencias del doctorado que sirven en otros sectores se llaman {{< mcq "específicas" "*transferibles" "temporales" >}}
+8. ¿Qué estrategia aprovecha la incertidumbre según la teoría del aprendizaje por casualidad?
+
+{{< longmcq "Elegir un único plan y no desviarse" "*Mantener la curiosidad y varias opciones abiertas, y probarlas con pequeños experimentos" "Esperar a tener toda la información antes de actuar" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Concepto de Carleton y otros.
+- La preocupación sin acción aumenta la ansiedad.
+- Así la energía va a lo que sí depende de ti.
+- *Happenstance*.
+- Te informa con poco coste.
+- Muchas carreras de investigación están fuera de la universidad.
+- El reto es explicarlas en otro lenguaje.
+- La flexibilidad convierte lo imprevisto en oportunidad.
+:::

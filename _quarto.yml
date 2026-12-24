@@ -50,6 +50,8 @@ book:
     - 06-relaciones.qmd
     - 07-rechazo.qmd
     - 08-equipos-digital.qmd
+    - 09-motivacion.qmd
+    - 10-incertidumbre.qmd
   appendices:
   - 90-recursos.qmd
   - 94-laboratorio.qmd
