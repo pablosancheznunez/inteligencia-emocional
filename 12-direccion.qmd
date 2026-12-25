@@ -1,0 +1,204 @@
+---
+engine: markdown
+---
+
+# Capítulo 12. La relación con la dirección de tesis {#sec-cap12}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Conocer los distintos enfoques de la dirección de tesis y reconocer el de tu director o directora.
+- Negociar expectativas sobre reuniones, plazos, retroalimentación y autoría.
+- Abordar los conflictos con la dirección de forma asertiva y conocer los recursos institucionales.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Dirección de tesis](92-glosario.qmd#gl-direccion) · [Enfoques de supervisión](92-glosario.qmd#gl-enfoques-supervision) · [Acuerdo de expectativas](92-glosario.qmd#gl-expectativas) · [Asertividad](92-glosario.qmd#gl-asertividad) · [Comisión académica](92-glosario.qmd#gl-comision)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Lee, A. (2008). [How are doctoral students supervised? Concepts of doctoral research supervision](https://doi.org/10.1080/03075070802049202). *Studies in Higher Education*, 33(3), 267-281.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @sverdlik2018 — Revisión de los factores que influyen en la finalización, el rendimiento y el bienestar de los doctorandos; la relación con la dirección aparece entre los más importantes.
+
+## 1. Una relación que lo condiciona todo
+
+@sverdlik2018 revisaron la investigación sobre la experiencia doctoral y encontraron que la **relación con la dirección** es uno de los factores que más influyen en que la tesis se termine, en su calidad y en el bienestar de quien la hace. Es una relación desigual (quien dirige evalúa, recomienda y a menudo financia), larga y con expectativas que rara vez se hacen explícitas.
+
+## 2. Cinco enfoques de la dirección
+
+@lee2008 entrevistó a directores de tesis y describió cinco enfoques que cada persona combina en distinta medida:
+
+| Enfoque | La dirección se centra en | Riesgo si domina |
+|---|---|---|
+| **Funcional** | Gestionar el proyecto: plazos, hitos, tareas | Relación fría y burocrática |
+| **Enculturación** | Integrar al doctorando en la comunidad disciplinar | Dependencia del modelo del director |
+| **Pensamiento crítico** | Cuestionar y argumentar | Sensación de crítica constante |
+| **Emancipación** | Favorecer la autonomía y el crecimiento personal | Falta de orientación concreta |
+| **Relación** | Construir confianza y cuidado | Dificultad para dar críticas duras |
+
+: Enfoques de la dirección de tesis según Lee (2008) {#tbl-c12-enfoques}
+
+Reconocer los enfoques ayuda a **interpretar** la conducta de quien te dirige (una crítica dura puede ser su forma de enseñar pensamiento crítico, no un rechazo personal) y a **pedir** lo que falta (si solo hay emancipación, pide más estructura).
+
+## Laboratorio: el perfil de tu dirección {#lab-c12-perfil}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Valora de 0 a 10 cuánto predomina cada enfoque en tu dirección y cuánto lo necesitas tú ahora. El laboratorio muestra dónde están los mayores desajustes.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof d12f = rango("Funcional · lo que recibo", [0, 10], {value: 3})
+viewof n12f = rango("Funcional · lo que necesito", [0, 10], {value: 7})
+viewof d12c = rango("Pensamiento crítico · lo que recibo", [0, 10], {value: 8})
+viewof n12c = rango("Pensamiento crítico · lo que necesito", [0, 10], {value: 6})
+viewof d12e = rango("Emancipación · lo que recibo", [0, 10], {value: 7})
+viewof n12e = rango("Emancipación · lo que necesito", [0, 10], {value: 5})
+viewof d12r = rango("Relación · lo que recibo", [0, 10], {value: 4})
+viewof n12r = rango("Relación · lo que necesito", [0, 10], {value: 6})
+```
+
+```{ojs}
+//| echo: false
+{
+  const e = [["Funcional", d12f, n12f, "Propón un calendario de hitos y reuniones con acta breve."], ["Pensamiento crítico", d12c, n12c, "Pide que las críticas vengan acompañadas de una prioridad: qué cambiar primero."], ["Emancipación", d12e, n12e, "Pide orientación concreta para el siguiente paso, aunque decidas tú."], ["Relación", d12r, n12r, "Dedica unos minutos de las reuniones a cómo va el proceso, no solo el producto."]];
+  const dif = e.map(x => [x[0], x[2] - x[1], x[3]]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<table class="table table-sm"><caption>Desajustes entre lo que recibes y lo que necesitas</caption><thead><tr><th scope="col">Enfoque</th><th scope="col">Diferencia</th></tr></thead><tbody>
+    ${dif.map(x => `<tr><td>${x[0]}</td><td class="${Math.abs(x[1]) <= 1 ? "lab-bien" : Math.abs(x[1]) <= 3 ? "lab-medio" : "lab-mal"}">${x[1] > 0 ? "necesitas " + x[1] + " más" : x[1] < 0 ? "recibes " + (-x[1]) + " más de lo que necesitas" : "ajustado"}</td></tr>`).join("")}</tbody></table>
+    <p>Mayor desajuste: <strong>${dif[0][0]}</strong>. ${dif[0][1] > 0 ? dif[0][2] : "Puedes decir con tacto que en esta etapa te vendría bien un poco menos de este enfoque."}</p>`;
+  return d;
+}
+```
+:::
+
+## 3. Hacer explícitas las expectativas
+
+Muchos conflictos nacen de expectativas no habladas. Un **acuerdo de expectativas** al empezar (y revisado cada año) aborda:
+
+- **Reuniones**: frecuencia, duración, quién prepara el orden del día y quién escribe el acta.
+- **Retroalimentación**: plazo razonable para revisar un texto, formato de los comentarios.
+- **Autonomía**: qué decisiones toma el doctorando y cuáles se consultan.
+- **Autoría y publicaciones**: criterios y orden (capítulo 11 del libro de liderazgo, si lo usas).
+- **Disponibilidad**: horarios, vacaciones, comunicación fuera de horas.
+- **Formación y carrera**: congresos, estancias, docencia, planes futuros.
+
+## 4. Cuando hay un conflicto
+
+| Paso | Qué hacer |
+|---|---|
+| **Preparar** | Describe los hechos concretos, el efecto en ti y lo que necesitas |
+| **Hablar** | En privado, con el modelo SCI (situación, conducta, impacto) del capítulo 6 y una petición concreta |
+| **Acordar** | Cierra con un compromiso por escrito y una fecha para revisarlo |
+| **Escalar** | Si no funciona o hay abuso, acude a la tutoría, a la coordinación o a la comisión académica del programa |
+
+: Abordar un conflicto con la dirección {#tbl-c12-conflicto}
+
+::: {.callout-important}
+## Situaciones que no tienes que resolver sola o solo
+El acoso, la apropiación de tu trabajo, las exigencias abusivas o el abandono prolongado no son problemas de comunicación. Consulta a la **comisión académica** de tu programa, a la defensoría universitaria o a la unidad de igualdad, y recuerda que el cambio de dirección es un procedimiento previsto en la normativa. Busca también apoyo psicológico si lo necesitas.
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Tres meses sin respuesta
+Una doctoranda envió un capítulo hace tres meses y no ha recibido comentarios. Su directora, muy ocupada, practica un enfoque de emancipación: «tú sabrás hacerlo».
+
+1. **Laboratorio**: el mayor desajuste es el enfoque funcional (recibe 2, necesita 7).
+2. **Preparación**: hechos (capítulo sin revisar desde marzo), efecto (no puede avanzar en el análisis) y petición (una reunión mensual con fecha fija y plazo de tres semanas para comentarios).
+3. **Conversación**: la directora reconoce la sobrecarga y acepta; propone que la codirectora revise los capítulos metodológicos.
+4. **Acuerdo**: calendario por escrito, revisado al cabo de tres meses.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Identifica los dos enfoques que más predominan en tu dirección con un ejemplo de cada uno.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: pensamiento crítico («siempre me pregunta qué alternativas descarté») y emancipación («me deja decidir el diseño»).
+:::
+
+**Intermedio.** Redacta un acuerdo de expectativas de una página.
+
+::: {.webex-solution boton="Ver solución"}
+Incluye los seis apartados del capítulo con compromisos concretos por ambas partes y una fecha de revisión. Llévalo como propuesta, no como exigencia.
+:::
+
+**Avanzado.** Prepara con el modelo SCI la conversación sobre tu mayor desajuste.
+
+::: {.webex-solution boton="Ver solución"}
+Situación concreta, conducta observable, impacto en ti y en la tesis, y una petición que la otra persona pueda aceptar. Ensáyala con alguien de confianza.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c12-enfoque titulo="¿Qué enfoque de dirección es?" categorias="Funcional|Pensamiento crítico|Emancipación|Relación"}
+- Fijar un calendario de hitos con fechas → Funcional
+- Preguntar «¿cómo sabes que es así?» → Pensamiento crítico
+- Animar a que decidas tú el diseño → Emancipación
+- Preguntar cómo te encuentras con el proceso → Relación
+:::
+
+::: {.ordenar #ia-c12-conflicto titulo="Ordena el abordaje de un conflicto"}
+1. Preparar los hechos, el efecto y la petición
+2. Hablar en privado con el modelo SCI
+3. Acordar un compromiso por escrito
+4. Revisar el acuerdo en la fecha prevista
+5. Acudir a la comisión académica si no funciona
+:::
+
+## Reto evaluable {#reto-c12}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 12 · Acuerdo de expectativas
+1. Haz el laboratorio del perfil de tu dirección.
+2. Redacta un acuerdo de expectativas.
+3. Preséntalo en una reunión con tu dirección.
+4. Escribe una reflexión sobre la conversación y lo que acordasteis.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd), entregando solo la reflexión y sin identificar a nadie. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. El órgano de un programa de doctorado al que acudir ante un conflicto es la comisión {{< fitb "académica" "academica" ignorecase=true >}}
+2. Según Sverdlik y colaboradores, la relación con la dirección influye en la finalización de la tesis. {{< torf true >}}
+3. Lee describe la dirección centrada en hitos y plazos como enfoque {{< mcq "de relación" "*funcional" "de emancipación" >}}
+4. Una crítica dura es siempre un rechazo personal. {{< torf false >}}
+5. Un acuerdo de expectativas conviene {{< mcq "no escribirlo nunca" "*hacerlo al empezar y revisarlo periódicamente" "hacerlo solo si hay conflicto" >}}
+6. El cambio de dirección está previsto en la normativa. {{< torf true >}}
+7. El acoso es un problema de comunicación que se resuelve hablando. {{< torf false >}}
+8. ¿Para qué sirve conocer los enfoques de la dirección?
+
+{{< longmcq "Para criticar a quien dirige" "*Para interpretar su conducta y pedir lo que falta" "Para cambiar de dirección" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- O la coordinación del programa.
+- Y en la calidad y el bienestar.
+- Gestionar el proyecto.
+- Puede ser su forma de enseñar.
+- Antes de que surjan problemas.
+- Es un procedimiento ordinario.
+- Requiere acudir a las instancias.
+- Comprender y negociar.
+:::

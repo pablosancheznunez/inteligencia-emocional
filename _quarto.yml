@@ -52,6 +52,10 @@ book:
     - 08-equipos-digital.qmd
     - 09-motivacion.qmd
     - 10-incertidumbre.qmd
+    - 11-resiliencia.qmd
+    - 12-direccion.qmd
+    - 13-limites.qmd
+    - 14-atencion.qmd
   appendices:
   - 90-recursos.qmd
   - 94-laboratorio.qmd

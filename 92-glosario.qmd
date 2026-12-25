@@ -173,3 +173,57 @@ Prueba de bajo coste (entrevista informativa, estancia, curso) para explorar una
 
 ### Competencias transferibles {#gl-transferibles}
 Capacidades útiles en distintos sectores, como el análisis, la escritura o la gestión de proyectos. → [Capítulo 10](10-incertidumbre.qmd)
+
+### Factores de protección {#gl-proteccion}
+Recursos personales, relacionales y del entorno que facilitan la recuperación ante la adversidad. → [Capítulo 11](11-resiliencia.qmd)
+
+### Flexibilidad cognitiva {#gl-flexibilidad}
+Capacidad de mirar una situación desde perspectivas distintas y ajustar la interpretación. → [Capítulo 11](11-resiliencia.qmd)
+
+### Apoyo social {#gl-apoyo-social}
+Ayuda emocional, práctica o informativa que se recibe de otras personas. → [Capítulo 11](11-resiliencia.qmd)
+
+### Afrontamiento {#gl-afrontamiento}
+Esfuerzos para manejar las demandas de una situación estresante y las emociones que provoca. → [Capítulo 11](11-resiliencia.qmd)
+
+### Dirección de tesis {#gl-direccion}
+Relación de orientación académica entre quien dirige una tesis doctoral y quien la realiza. → [Capítulo 12](12-direccion.qmd)
+
+### Enfoques de supervisión {#gl-enfoques-supervision}
+Cinco formas de entender la dirección de tesis según Lee (2008): funcional, enculturación, pensamiento crítico, emancipación y relación. → [Capítulo 12](12-direccion.qmd)
+
+### Acuerdo de expectativas {#gl-expectativas}
+Documento en el que doctorando y dirección hacen explícitas sus expectativas sobre reuniones, plazos, autonomía y autoría. → [Capítulo 12](12-direccion.qmd)
+
+### Asertividad {#gl-asertividad}
+Expresar necesidades y desacuerdos con claridad y respeto, sin agresividad ni sumisión. → [Capítulo 12](12-direccion.qmd)
+
+### Comisión académica {#gl-comision}
+Órgano de un programa de doctorado que supervisa la formación de los doctorandos y resuelve, entre otras cosas, los cambios de dirección. → [Capítulo 12](12-direccion.qmd)
+
+### Desconexión psicológica {#gl-desconexion}
+Dejar de pensar en el trabajo fuera de él; la experiencia de recuperación más relacionada con el bienestar. → [Capítulo 13](13-limites.qmd)
+
+### Gestión de límites {#gl-limites}
+Forma en que cada persona separa o mezcla el trabajo con el resto de su vida. → [Capítulo 13](13-limites.qmd)
+
+### Segmentación e integración {#gl-segmentacion}
+Dos estilos de gestión de límites: separar claramente trabajo y vida personal, o mezclarlos con flexibilidad. → [Capítulo 13](13-limites.qmd)
+
+### Derecho a la desconexión digital {#gl-derecho-desconexion}
+Derecho de las personas trabajadoras a no atender comunicaciones de trabajo fuera de su horario, reconocido en España por la Ley Orgánica 3/2018. → [Capítulo 13](13-limites.qmd)
+
+### Atención plena {#gl-atencion-plena}
+Prestar atención de forma intencionada al momento presente, con aceptación y sin juzgar. → [Capítulo 14](14-atencion.qmd)
+
+### Mente errante {#gl-mente-errante}
+Pensar en algo distinto de lo que se está haciendo. → [Capítulo 14](14-atencion.qmd)
+
+### Coste de la interrupción {#gl-interrupcion}
+Pérdida de tiempo, aumento del estrés y del esfuerzo que provoca interrumpir una tarea. → [Capítulo 14](14-atencion.qmd)
+
+### Anclaje en la respiración {#gl-anclaje}
+Práctica breve de atender a la respiración y volver a ella cada vez que la mente se va. → [Capítulo 14](14-atencion.qmd)
+
+### Higiene digital {#gl-higiene-digital}
+Hábitos que reducen las interrupciones de los dispositivos, como desactivar notificaciones o revisar el correo en franjas fijas. → [Capítulo 14](14-atencion.qmd)

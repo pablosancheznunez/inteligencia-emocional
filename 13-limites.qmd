@@ -1,0 +1,195 @@
+---
+engine: markdown
+---
+
+# Capítulo 13. Equilibrio entre vida y trabajo: recuperación y límites {#sec-cap13}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Entender por qué la recuperación fuera del trabajo es necesaria para el bienestar y el rendimiento.
+- Identificar tu estilo de gestión de los límites entre trabajo y vida personal.
+- Poner límites concretos y comunicarlos sin culpa.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Recuperación](92-glosario.qmd#gl-recuperacion) · [Desconexión psicológica](92-glosario.qmd#gl-desconexion) · [Gestión de límites](92-glosario.qmd#gl-limites) · [Segmentación e integración](92-glosario.qmd#gl-segmentacion) · [Derecho a la desconexión digital](92-glosario.qmd#gl-derecho-desconexion)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Sonnentag, S., & Fritz, C. (2007). [The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work](https://doi.org/10.1037/1076-8998.12.3.204). *Journal of Occupational Health Psychology*, 12(3), 204-221.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @kossek2012 — Las personas gestionan de forma muy distinta los límites entre el trabajo y el resto de su vida; el perfil que mejor funciona es el que coincide con las preferencias de cada uno y le da sensación de control.
+
+## 1. La investigación nunca termina
+
+En el capítulo 4 viste que la recuperación forma parte del trabajo, no es un premio. Aquí profundizamos en cómo conseguirla. La investigación es un trabajo sin final natural: siempre hay otro artículo que leer, otro análisis que probar u otro correo que responder. Además, se puede hacer en cualquier lugar y a cualquier hora, y la cultura académica a menudo premia la disponibilidad permanente. El resultado es que muchas personas investigadoras apenas se **recuperan**.
+
+@sonnentag2007 describieron cuatro **experiencias de recuperación** que ayudan a reponer la energía fuera del trabajo:
+
+| Experiencia | Qué es | Ejemplo |
+|---|---|---|
+| **Desconexión psicológica** | Dejar de pensar en el trabajo, no solo de trabajar | Un paseo sin revisar el correo ni rumiar el artículo |
+| **Relajación** | Baja activación física y mental | Música tranquila, un baño, respiración lenta |
+| **Maestría** | Retos y aprendizajes fuera del trabajo | Aprender un idioma, un instrumento, escalar |
+| **Control** | Decidir qué hacer con tu tiempo libre | Elegir tu plan del sábado |
+
+: Las cuatro experiencias de recuperación {#tbl-c13-recuperacion}
+
+De las cuatro, la **desconexión psicológica** es la que más se ha relacionado con el bienestar, y también la más difícil en investigación, porque los problemas intelectuales nos acompañan fuera del despacho.
+
+## 2. Tu estilo de límites
+
+@kossek2012 mostraron que no hay una única forma correcta de gestionar los límites. Unas personas prefieren **segmentar** (separar claramente trabajo y vida personal) y otras **integrar** (mezclarlos con flexibilidad). Lo que importa es que el estilo coincida con tus preferencias y que sientas que **controlas** tus límites, en lugar de que los fijen el correo o las expectativas ajenas.
+
+## Laboratorio: tu balance de recuperación {#lab-c13-recuperacion}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Piensa en la última semana. Indica de 0 (nada) a 10 (mucho) cuánto viviste cada experiencia de recuperación, y cuántas tardes o noches trabajaste o revisaste el correo.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof r13d = rango("Desconexión psicológica", [0, 10], {value: 3})
+viewof r13r = rango("Relajación", [0, 10], {value: 5})
+viewof r13m = rango("Maestría (retos fuera del trabajo)", [0, 10], {value: 2})
+viewof r13c = rango("Control sobre tu tiempo libre", [0, 10], {value: 6})
+viewof r13n = rango("Tardes o noches con trabajo o correo (de 7)", [0, 7], {value: 5})
+```
+
+```{ojs}
+//| echo: false
+{
+  const media = (r13d + r13r + r13m + r13c) / 4;
+  const menor = [["desconexión psicológica", r13d], ["relajación", r13r], ["maestría", r13m], ["control", r13c]].sort((a, b) => a[1] - b[1])[0];
+  const ideas = {"desconexión psicológica": "Fija un ritual de cierre: anota en papel lo pendiente para mañana y cierra el portátil.", "relajación": "Reserva 15 minutos al día para una actividad de baja activación.", "maestría": "Retoma o empieza una actividad que te suponga un reto fuera de la investigación.", "control": "Decide el viernes qué harás el fin de semana antes de que lo decidan los pendientes."};
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<p>Recuperación media: <strong>${media.toFixed(1).replace(".", ",")}</strong> sobre 10
+    <span class="${media >= 6 ? "lab-bien" : media >= 4 ? "lab-medio" : "lab-mal"}">(${media >= 6 ? "buena" : media >= 4 ? "mejorable" : "baja"})</span> ·
+    noches con trabajo: <strong>${r13n}</strong> de 7 <span class="${r13n <= 1 ? "lab-bien" : r13n <= 3 ? "lab-medio" : "lab-mal"}">${r13n <= 1 ? "" : r13n <= 3 ? "(revisa si es algo puntual)" : "(la desconexión es casi imposible así)"}</span></p>
+    <p>Experiencia más baja: <strong>${menor[0]}</strong>. ${ideas[menor[0]]}</p>`;
+  return d;
+}
+```
+:::
+
+## 3. Poner límites
+
+Un límite es una decisión sobre lo que haces y lo que no, comunicada con claridad y mantenida con coherencia.
+
+- **Horarios**: fija una hora de cierre la mayoría de los días y protege al menos un día libre a la semana.
+- **Correo**: desactiva las notificaciones fuera del horario y usa el envío programado para no generar expectativas en otros.
+- **Disponibilidad**: explica en tu firma o al empezar una colaboración cuándo respondes.
+- **Compromisos**: antes de aceptar algo, pregúntate qué dejarás de hacer (capítulo 12 del libro de liderazgo).
+
+::: {.callout-note}
+## El derecho a la desconexión digital
+En España, la Ley Orgánica 3/2018 de protección de datos reconoce a las personas trabajadoras, también a las del sector público, el **derecho a la desconexión digital** fuera del tiempo de trabajo. Consulta la política de tu universidad o tu organismo.
+:::
+
+### Comunicar un límite sin culpa
+
+Una fórmula sencilla: **reconocer**, **decir el límite** y **ofrecer una alternativa**. Por ejemplo: «Entiendo que es urgente para ti. No respondo correos el fin de semana; el lunes a primera hora lo reviso».
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Siempre conectada
+Una doctoranda responde mensajes de su grupo a cualquier hora porque teme parecer poco comprometida. Duerme mal y no recuerda la última vez que pasó un fin de semana sin trabajar.
+
+1. **Laboratorio**: desconexión 1, maestría 2 y seis noches con trabajo.
+2. **Estilo**: prefiere la segmentación, pero vive en integración forzada.
+3. **Límites**: cierre a las 19 h salvo picos acordados, sin notificaciones por la noche, sábados libres.
+4. **Comunicación**: lo explica al grupo en una reunión con la fórmula del capítulo; su director lo apoya.
+5. **Recuperación**: se apunta a clases de escalada (maestría y desconexión).
+:::
+
+## Ejercicios graduados
+
+**Básico.** ¿Prefieres segmentar o integrar? Pon un ejemplo de tu última semana.
+
+::: {.webex-solution boton="Ver solución"}
+Si tus preferencias y tu práctica no coinciden (prefieres segmentar pero trabajas cada noche), ahí está el principal foco de malestar.
+:::
+
+**Intermedio.** Escribe tres límites concretos y cómo los comunicarías.
+
+::: {.webex-solution boton="Ver solución"}
+Cada límite debe ser observable («no respondo correos después de las 20 h») y tener una frase de comunicación con reconocimiento, límite y alternativa.
+:::
+
+**Avanzado.** Aplica tus límites dos semanas y repite el laboratorio.
+
+::: {.webex-solution boton="Ver solución"}
+Compara la recuperación media y las noches con trabajo. Si no mejoran, revisa qué límite se rompió y por qué: suele ser útil acordarlo con el grupo.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c13-exp titulo="¿Qué experiencia de recuperación es?" categorias="Desconexión|Relajación|Maestría|Control"}
+- Dejar de pensar en el artículo durante la cena → Desconexión
+- Respirar despacio antes de dormir → Relajación
+- Aprender a tocar la guitarra → Maestría
+- Elegir libremente el plan del domingo → Control
+:::
+
+::: {.clasificar #ia-c13-limite titulo="¿Límite claro o difuso?" categorias="Claro|Difuso"}
+- No respondo correos después de las 20 h → Claro
+- Intentaré trabajar menos → Difuso
+- Los sábados no trabajo salvo antes de una entrega acordada → Claro
+- Desconectaré cuando pueda → Difuso
+:::
+
+## Reto evaluable {#reto-c13}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 13 · Mis límites
+1. Haz el laboratorio y describe tu estilo de límites.
+2. Define tres límites y comunícalos a las personas afectadas.
+3. Mantenlos dos semanas y repite el laboratorio.
+4. Escribe una reflexión sobre lo que cambió y lo que te costó.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd), entregando solo la reflexión. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Dejar de pensar en el trabajo fuera de él es la desconexión {{< fitb "psicológica" "psicologica" ignorecase=true >}}
+2. Basta con no trabajar para recuperarse, aunque se siga pensando en el trabajo. {{< torf false >}}
+3. Aprender un instrumento fuera del trabajo es una experiencia de {{< mcq "relajación" "*maestría" "control" >}}
+4. Según Kossek y colaboradores, la segmentación es el único estilo saludable. {{< torf false >}}
+5. Una buena fórmula para comunicar un límite es {{< mcq "disculparse mucho" "*reconocer, decir el límite y ofrecer una alternativa" "no explicarlo" >}}
+6. En España existe un derecho a la desconexión digital. {{< torf true >}}
+7. «Intentaré trabajar menos» es un límite claro. {{< torf false >}}
+8. ¿Por qué cuesta tanto desconectar en investigación?
+
+{{< longmcq "Porque no hay vacaciones" "*Porque el trabajo no tiene final natural, se puede hacer en cualquier sitio y la cultura premia la disponibilidad" "Porque la investigación es aburrida" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- La más relacionada con el bienestar.
+- Hay que dejar de pensar en él.
+- Retos y aprendizajes.
+- Lo importante es el ajuste y el control.
+- Sin culpa y con claridad.
+- Reconocido en la LO 3/2018.
+- Es difuso.
+- Tres características del trabajo académico.
+:::

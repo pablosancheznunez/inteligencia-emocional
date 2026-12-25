@@ -1,0 +1,207 @@
+---
+engine: markdown
+---
+
+# Capítulo 11. Resiliencia en la carrera investigadora {#sec-cap11}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Entender la resiliencia como un proceso que depende de recursos personales y del entorno, no como un rasgo fijo.
+- Identificar los recursos que te ayudan a recuperarte de los contratiempos de la investigación.
+- Diseñar un plan para reforzar esos recursos sin cargar sobre ti la responsabilidad de los problemas estructurales.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Resiliencia](92-glosario.qmd#gl-resiliencia) · [Factores de protección](92-glosario.qmd#gl-proteccion) · [Flexibilidad cognitiva](92-glosario.qmd#gl-flexibilidad) · [Apoyo social](92-glosario.qmd#gl-apoyo-social) · [Afrontamiento](92-glosario.qmd#gl-afrontamiento)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Southwick, S. M., Bonanno, G. A., Masten, A. S., Panter-Brick, C., & Yehuda, R. (2014). [Resilience definitions, theory, and challenges: Interdisciplinary perspectives](https://doi.org/10.3402/ejpt.v5.25338). *European Journal of Psychotraumatology*, 5(1), 25338.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @joyce2018 — Metaanálisis de programas de entrenamiento en resiliencia en el trabajo: tienen efectos positivos moderados, sobre todo los que combinan enfoques cognitivo-conductuales y de atención plena.
+
+## 1. Qué es (y qué no es) la resiliencia
+
+En el artículo de @southwick2014, varios especialistas de disciplinas distintas coinciden en que la **resiliencia** no es un rasgo que se tiene o no se tiene, sino un **proceso**: la capacidad de adaptarse y recuperarse ante la adversidad, que depende de recursos personales, de las relaciones y del entorno, y que puede variar a lo largo de la vida y entre ámbitos.
+
+| Mito | Lo que dice la investigación |
+|---|---|
+| Las personas resilientes no sufren | Sufren, pero recuperan el funcionamiento con el tiempo |
+| La resiliencia es un rasgo innato | Es un proceso que se apoya en recursos que se pueden desarrollar |
+| Depende solo de la persona | Depende también de las relaciones, la organización y las condiciones |
+| Ser resiliente es aguantarlo todo | Incluye pedir ayuda, poner límites y cambiar de situación |
+
+: Mitos sobre la resiliencia {#tbl-c11-mitos}
+
+::: {.callout-warning}
+## La resiliencia no sustituye a unas buenas condiciones
+Pedir «más resiliencia» a quien trabaja con contratos precarios o en un entorno hostil traslada a la persona un problema que es de la organización. Este capítulo trata de los recursos personales y de grupo, pero las condiciones de trabajo también deben cambiar.
+:::
+
+## 2. Factores de protección
+
+Los **factores de protección** son los recursos que facilitan la recuperación. En investigación, los más relevantes son:
+
+- **Apoyo social**: personas con las que hablar de los problemas, dentro y fuera de la academia.
+- **Sentido**: tener claro por qué haces tu trabajo (capítulo 9).
+- **Flexibilidad cognitiva**: poder mirar un contratiempo desde otra perspectiva (capítulo 3).
+- **Autocompasión**: tratarse con amabilidad ante el fracaso (capítulo 5).
+- **Recuperación física**: sueño, actividad y descanso real (capítulo 13).
+- **Identidad diversa**: que tu valor como persona no dependa solo del último artículo.
+
+@joyce2018 revisaron programas de entrenamiento en resiliencia en el trabajo y encontraron efectos positivos moderados, mayores en los programas que combinaban técnicas cognitivo-conductuales y de atención plena.
+
+## Laboratorio: tu mapa de recursos {#lab-c11-recursos}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Valora de 0 (nada) a 10 (mucho) cuánto cuentas hoy con cada recurso. Es una herramienta de reflexión, no un test diagnóstico.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof r11a = rango("Apoyo social: personas con quienes hablar", [0, 10], {value: 6})
+viewof r11b = rango("Sentido: sé por qué hago mi trabajo", [0, 10], {value: 6})
+viewof r11c = rango("Flexibilidad: puedo ver los problemas desde otra perspectiva", [0, 10], {value: 5})
+viewof r11d = rango("Autocompasión: me trato bien cuando fallo", [0, 10], {value: 4})
+viewof r11e = rango("Recuperación: duermo y descanso lo suficiente", [0, 10], {value: 5})
+viewof r11f = rango("Identidad diversa: mi valor no depende solo del trabajo", [0, 10], {value: 4})
+```
+
+```{ojs}
+//| echo: false
+{
+  const r = [["Apoyo social", r11a, "Escribe a una persona con la que hace tiempo que no hablas."], ["Sentido", r11b, "Escribe en tres líneas por qué empezaste a investigar."], ["Flexibilidad", r11c, "Ante el próximo contratiempo, busca dos explicaciones alternativas."], ["Autocompasión", r11d, "Pregúntate qué le dirías a un amigo en tu situación."], ["Recuperación", r11e, "Protege una hora sin pantallas antes de dormir."], ["Identidad diversa", r11f, "Reserva tiempo semanal para una actividad que no tenga que ver con la investigación."]];
+  const orden = [...r].sort((a, b) => a[1] - b[1]);
+  const W = 300;
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<svg viewBox="0 0 ${W + 120} ${r.length * 26 + 4}" width="100%" style="max-width:${W + 120}px" role="img" aria-label="Barras de recursos: ${r.map(x => x[0] + " " + x[1]).join(", ")}.">
+    ${r.map((x, i) => `<text x="0" y="${i * 26 + 15}" font-size="11" fill="#1f1e1c">${x[0]}</text>
+      <rect x="110" y="${i * 26 + 6}" width="${Math.max(2, x[1] / 10 * W)}" height="8" rx="4" fill="${x[1] <= 3 ? "#a52a1a" : "#1a4d8f"}"/>`).join("")}</svg>
+    <p>Recursos más bajos: <strong>${orden[0][0]}</strong> y <strong>${orden[1][0]}</strong>.</p>
+    <ul><li>${orden[0][2]}</li><li>${orden[1][2]}</li></ul>
+    <p class="small">Elige una sola acción pequeña para esta semana: los cambios pequeños y sostenidos funcionan mejor que los grandes propósitos.</p>`;
+  return d;
+}
+```
+:::
+
+## 3. Recuperarse de un contratiempo
+
+Ante un rechazo, un experimento fallido o una evaluación negativa, una secuencia útil es:
+
+1. **Reconocer** la emoción y nombrarla (capítulo 2), sin juzgarla.
+2. **Darse tiempo**: no tomar decisiones importantes en caliente.
+3. **Hablar** con alguien de confianza.
+4. **Separar** lo que depende de ti de lo que no (capítulo 10).
+5. **Aprender**: ¿qué haría distinto? ¿Qué parte no estaba en mi mano?
+6. **Volver a la acción** con un paso pequeño.
+
+::: {.callout-important}
+## Cuando no es un contratiempo puntual
+Si el malestar dura semanas, afecta al sueño, al apetito o a las ganas de hacer casi cualquier cosa, no es una cuestión de resiliencia. Busca apoyo profesional en los servicios de atención psicológica de tu universidad o en tu centro de salud (capítulo 4).
+:::
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Tres rechazos seguidos
+Un investigador posdoctoral recibe en dos meses el rechazo de un proyecto, de un artículo y de un contrato. Piensa que no vale para la investigación.
+
+1. **Reconocer**: nombra la emoción (desánimo, vergüenza) y se da una semana sin decisiones.
+2. **Hablar**: lo comenta con dos colegas, que le cuentan sus propios rechazos.
+3. **Separar**: la tasa de éxito del contrato era del 10 %; el artículo recibió comentarios útiles.
+4. **Recursos**: en el laboratorio, su identidad diversa estaba en 2; retoma una actividad deportiva que había dejado.
+5. **Acción**: reenvía el artículo, revisado, a otra revista en tres semanas.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Recuerda un contratiempo superado. ¿Qué recursos te ayudaron?
+
+::: {.webex-solution boton="Ver solución"}
+Suelen aparecer personas concretas, rutinas y un cambio de perspectiva. Anótalos: son tus factores de protección.
+:::
+
+**Intermedio.** Haz el laboratorio y elige una acción pequeña para tu recurso más bajo.
+
+::: {.webex-solution boton="Ver solución"}
+La acción debe ser concreta, con día y hora, y lo bastante fácil como para hacerla aunque tengas una mala semana. Combínala con un plan si-entonces (capítulo 3).
+:::
+
+**Avanzado.** Propón dos cambios en tu grupo o departamento que reforzarían la resiliencia colectiva.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: un seminario mensual de «fracasos y aprendizajes» o un sistema de mentoría entre iguales. La resiliencia también se construye en el entorno.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c11-mito titulo="¿Mito o evidencia?" categorias="Mito|Evidencia"}
+- Las personas resilientes no sienten malestar → Mito
+- La resiliencia depende también del entorno → Evidencia
+- Es un rasgo innato que no cambia → Mito
+- Pedir ayuda forma parte de la resiliencia → Evidencia
+:::
+
+::: {.ordenar #ia-c11-pasos titulo="Ordena la recuperación ante un contratiempo"}
+1. Reconocer y nombrar la emoción
+2. Darse tiempo antes de decidir
+3. Hablar con alguien de confianza
+4. Separar lo que depende de ti de lo que no
+5. Volver a la acción con un paso pequeño
+:::
+
+## Reto evaluable {#reto-c11}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 11 · Plan de recursos
+1. Haz el laboratorio y anota tus dos recursos más bajos.
+2. Diseña una acción pequeña para cada uno y aplícala durante tres semanas.
+3. Propón un cambio en tu entorno que ayudaría a todo tu grupo.
+4. Escribe una reflexión sobre qué cambió.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd), entregando solo la reflexión. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La capacidad de adaptarse y recuperarse ante la adversidad se llama {{< fitb "resiliencia" ignorecase=true >}}
+2. La resiliencia es un rasgo fijo de la personalidad. {{< torf false >}}
+3. Los recursos que facilitan la recuperación son los factores de {{< mcq "riesgo" "*protección" "exposición" >}}
+4. Pedir ayuda es una muestra de falta de resiliencia. {{< torf false >}}
+5. Según Joyce y colaboradores, los programas de resiliencia tienen efectos {{< mcq "nulos" "*positivos moderados" "enormes" >}}
+6. Pedir más resiliencia puede trasladar a la persona problemas de la organización. {{< torf true >}}
+7. Tras un contratiempo conviene tomar decisiones importantes en caliente. {{< torf false >}}
+8. ¿Por qué ayuda tener una identidad diversa?
+
+{{< longmcq "Porque permite trabajar menos" "*Porque el valor personal no depende solo del último resultado profesional" "Porque evita los rechazos" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Es un proceso.
+- Puede desarrollarse y varía.
+- Apoyo, sentido, flexibilidad, recuperación.
+- Es parte de ella.
+- Mayores con enfoques combinados.
+- Las condiciones también cuentan.
+- Mejor darse tiempo.
+- Amortigua el impacto de los fracasos.
+:::

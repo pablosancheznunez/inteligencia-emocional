@@ -1,0 +1,194 @@
+---
+engine: markdown
+---
+
+# Capítulo 14. Atención plena y concentración {#sec-cap14}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Conocer qué es la atención plena y qué dice la evidencia sobre sus efectos.
+- Entender el coste de las interrupciones y de la mente errante en el trabajo intelectual.
+- Practicar ejercicios breves de atención y diseñar un entorno que favorezca la concentración.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario del capítulo
+[Atención plena](92-glosario.qmd#gl-atencion-plena) · [Mente errante](92-glosario.qmd#gl-mente-errante) · [Coste de la interrupción](92-glosario.qmd#gl-interrupcion) · [Anclaje en la respiración](92-glosario.qmd#gl-anclaje) · [Higiene digital](92-glosario.qmd#gl-higiene-digital)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Khoury, B., Sharma, M., Rush, S. E., & Fournier, C. (2015). [Mindfulness-based stress reduction for healthy individuals: A meta-analysis](https://doi.org/10.1016/j.jpsychores.2015.03.009). *Journal of Psychosomatic Research*, 78(6), 519-528.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @killingsworth2010 — Con una aplicación que preguntaba a miles de personas qué hacían y en qué pensaban, encontraron que la mente divaga casi la mitad del tiempo y que, en promedio, las personas se sienten peor cuando divagan.
+- @mark2008 — En un experimento, las interrupciones hicieron que las personas trabajaran más deprisa para compensar, pero a costa de más estrés, frustración y esfuerzo percibido.
+
+## 1. Una mente que se va
+
+@killingsworth2010 encontraron que la **mente errante** (pensar en algo distinto de lo que se está haciendo) ocupa casi la mitad del tiempo de vigilia, y que las personas se sienten, en promedio, peor cuando divagan que cuando están atentas a lo que hacen. En el trabajo intelectual, además, cada interrupción tiene un coste: @mark2008 observaron que las personas interrumpidas compensaban trabajando más deprisa, pero con más estrés y frustración.
+
+## 2. Qué es la atención plena
+
+La **atención plena** (*mindfulness*) es prestar atención de forma intencionada al momento presente, con una actitud de aceptación y sin juzgar. No consiste en dejar la mente en blanco, sino en **darse cuenta** de que se ha ido y **volver**, una y otra vez, sin enfadarse.
+
+El metaanálisis de @khoury2015 sobre programas de reducción del estrés basados en la atención plena (MBSR) en personas sanas encontró efectos grandes en el estrés y moderados en la ansiedad, la depresión y la calidad de vida, aunque con estudios de calidad desigual.
+
+::: {.callout-warning}
+## No es una solución para todo
+La atención plena es una herramienta útil, no un sustituto de unas condiciones de trabajo razonables ni de la atención psicológica cuando se necesita. Algunas personas con experiencias traumáticas pueden sentirse peor con ciertas prácticas; si es tu caso, consulta con un profesional.
+:::
+
+## Laboratorio: un minuto de respiración {#lab-c14-respiracion}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Pulsa **Empezar** y sigue el ritmo durante un minuto: inspira mientras el texto dice «Inspira» y espira mientras dice «Espira». Cada vez que notes que tu mente se ha ido a otra cosa, pulsa **Me he distraído** y vuelve a la respiración sin juzgarte.
+
+```{ojs}
+//| echo: false
+{
+  const raiz = html`<div>
+    <label for="c14-ritmo">Duración de cada fase (segundos)</label>
+    <select id="c14-ritmo"><option value="4">4 s (más rápido)</option><option value="5" selected>5 s</option><option value="6">6 s (más lento)</option></select>
+    <p><button type="button" class="btn btn-primary btn-sm c14-ini">Empezar</button>
+    <button type="button" class="btn btn-outline-primary btn-sm c14-dis" disabled>Me he distraído</button></p>
+    <p class="c14-fase" aria-live="off" style="font-size:1.6rem;font-weight:600;min-height:2.2rem"></p>
+    <div role="status" aria-live="polite" class="c14-out"><p>Busca una postura cómoda y pulsa Empezar.</p></div></div>`;
+  const fase = raiz.querySelector(".c14-fase"), out = raiz.querySelector(".c14-out"), ini = raiz.querySelector(".c14-ini"), dis = raiz.querySelector(".c14-dis");
+  let t = null, n = 0, s = 0;
+  ini.addEventListener("click", () => {
+    const f = +raiz.querySelector("select").value; n = 0; s = 0; dis.disabled = false; ini.disabled = true;
+    out.innerHTML = "<p>En curso: un minuto.</p>";
+    clearInterval(t);
+    t = setInterval(() => {
+      fase.textContent = Math.floor(s / f) % 2 === 0 ? "Inspira" : "Espira";
+      s++;
+      if (s > 60) {
+        clearInterval(t); fase.textContent = ""; dis.disabled = true; ini.disabled = false;
+        out.innerHTML = `<p>Minuto terminado. Te has dado cuenta de <strong>${n}</strong> distracciones${n ? " y has vuelto " + n + " veces: eso es exactamente la práctica." : ". Repite otro día y fíjate en si la mente se va sin que lo notes."}</p>
+          <p class="small">Hazlo una o dos veces al día, por ejemplo antes de empezar un bloque de trabajo profundo.</p>`;
+      }
+    }, 1000);
+  });
+  dis.addEventListener("click", () => { n++; out.innerHTML = `<p>Distracciones notadas: <strong>${n}</strong>. Vuelve a la respiración.</p>`; });
+  invalidation.then(() => clearInterval(t));
+  return raiz;
+}
+```
+:::
+
+## 3. Prácticas breves para el trabajo de investigación
+
+| Práctica | Cuándo | Cómo |
+|---|---|---|
+| **Anclaje en la respiración** | Antes de un bloque de trabajo profundo | Un minuto atendiendo a la respiración, como en el laboratorio |
+| **Pausa de tres pasos** | Tras un correo o una reunión difícil | Notar lo que sientes, respirar tres veces, elegir la siguiente acción |
+| **Una sola tarea** | Durante la escritura o el análisis | Una ventana, notificaciones apagadas, un objetivo concreto |
+| **Escucha atenta** | En reuniones y tutorías | Escuchar sin preparar la respuesta mientras el otro habla |
+| **Cierre consciente** | Al terminar la jornada | Anotar lo pendiente y dejar el trabajo «aparcado» (capítulo 13) |
+
+: Prácticas breves de atención {#tbl-c14-practicas}
+
+## 4. Higiene digital
+
+La **higiene digital** es el conjunto de hábitos que reducen las interrupciones de los dispositivos: notificaciones desactivadas por defecto, correo en franjas fijas, el móvil fuera de la vista durante el trabajo profundo y aplicaciones de bloqueo si hace falta. Combinada con los bloques protegidos, es una de las formas más eficaces de recuperar la concentración.
+
+## Caso práctico resuelto
+
+::: {.callout-note appearance="simple" icon="false"}
+## Escribir con cuarenta pestañas abiertas
+Un investigador tarda una mañana entera en escribir dos párrafos. Tiene el correo, la mensajería y cuarenta pestañas abiertas, y el móvil sobre la mesa.
+
+1. **Diagnóstico**: cuenta las veces que cambia de ventana en media hora: veintitrés.
+2. **Entorno**: cierra todo salvo el documento y las tres fuentes necesarias; el móvil, en otra habitación.
+3. **Práctica**: un minuto de respiración al empezar y la pausa de tres pasos cuando siente el impulso de mirar el correo.
+4. **Resultado**: en dos semanas escribe en bloques de 90 minutos y ha terminado la sección de discusión.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Haz el laboratorio tres días seguidos y anota las distracciones notadas.
+
+::: {.webex-solution boton="Ver solución"}
+El número no tiene que bajar: lo importante es notar más a menudo que la mente se ha ido y volver sin juzgarte.
+:::
+
+**Intermedio.** Cuenta durante media hora de trabajo cuántas veces cambias de ventana o miras el móvil.
+
+::: {.webex-solution boton="Ver solución"}
+Suele sorprender. Identifica los dos desencadenantes más frecuentes (notificaciones, aburrimiento, dificultad de la tarea) y una medida para cada uno.
+:::
+
+**Avanzado.** Diseña tu protocolo de inicio y cierre de un bloque de trabajo profundo.
+
+::: {.webex-solution boton="Ver solución"}
+Por ejemplo: inicio con un minuto de respiración, un objetivo escrito y notificaciones apagadas; cierre con una nota de dónde lo dejas y qué harás después.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-c14-practica titulo="¿Qué práctica es?" categorias="Anclaje en la respiración|Pausa de tres pasos|Una sola tarea|Escucha atenta"}
+- Un minuto atendiendo a la respiración antes de escribir → Anclaje en la respiración
+- Notar, respirar y elegir tras un correo molesto → Pausa de tres pasos
+- Cerrar todas las ventanas salvo el documento → Una sola tarea
+- No preparar la respuesta mientras el otro habla → Escucha atenta
+:::
+
+::: {.clasificar #ia-c14-mito titulo="¿Mito o realidad sobre la atención plena?" categorias="Mito|Realidad"}
+- Consiste en dejar la mente en blanco → Mito
+- Consiste en darse cuenta de que la mente se ha ido y volver → Realidad
+- Sustituye a la atención psicológica → Mito
+- Los programas MBSR reducen el estrés en personas sanas → Realidad
+:::
+
+## Reto evaluable {#reto-c14}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto del capítulo 14 · Dos semanas de atención
+1. Practica el minuto de respiración cada día durante dos semanas.
+2. Aplica medidas de higiene digital en tus bloques de trabajo profundo.
+3. Registra el número de cambios de ventana en media hora al principio y al final.
+4. Escribe una reflexión sobre lo que notaste.
+
+**Entrega:** con la [plantilla de entrega](plantillas/entrega_reto.qmd), entregando solo la reflexión. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Pensar en algo distinto de lo que se está haciendo es la mente {{< fitb "errante" ignorecase=true >}}
+2. La atención plena consiste en dejar la mente en blanco. {{< torf false >}}
+3. Según Killingsworth y Gilbert, la mente divaga {{< mcq "muy rara vez" "*casi la mitad del tiempo" "siempre" >}}
+4. Las interrupciones pueden aumentar la velocidad a costa de más estrés. {{< torf true >}}
+5. El metaanálisis de Khoury y colaboradores encontró efectos grandes del MBSR en {{< mcq "la productividad" "*el estrés" "la memoria" >}}
+6. La atención plena sustituye a la atención psicológica. {{< torf false >}}
+7. Apagar las notificaciones es una medida de higiene digital. {{< torf true >}}
+8. ¿Qué hacer cuando notas que te has distraído durante la práctica?
+
+{{< longmcq "Enfadarte y empezar de nuevo" "*Darte cuenta y volver a la respiración sin juzgarte" "Dejar la práctica" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Se asocia a peor estado de ánimo.
+- Es notar y volver.
+- Y se sienten peor cuando divagan.
+- Lo observaron Mark y colaboradores.
+- Moderados en ansiedad y depresión.
+- Es una herramienta complementaria.
+- Reduce las interrupciones.
+- Esa vuelta es la práctica.
+:::

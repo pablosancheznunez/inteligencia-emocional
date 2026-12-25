@@ -4,7 +4,7 @@ engine: markdown
 
 # Guía para el profesorado {#sec-guia}
 
-El libro sirve como manual de un taller de doctorado de unas 30-40 horas (diez sesiones) sobre competencias emocionales y bienestar en la investigación, o como lectura autónoma.
+El libro sirve como manual de un taller de doctorado de unas 42-56 horas (catorce sesiones) sobre competencias emocionales y bienestar en la investigación, o como lectura autónoma.
 
 ## Cuidados al impartir este contenido
 
@@ -20,7 +20,7 @@ Los temas de este libro pueden remover experiencias personales. Algunas recomend
 
 | Actividad | Peso orientativo |
 |---|---|
-| Retos evaluables (elegir 6 de 10), entregando solo la reflexión | 70 % |
+| Retos evaluables (elegir 8 de 14), entregando solo la reflexión | 70 % |
 | Autoevaluaciones | 10 % |
 | Participación (sin obligación de compartir experiencias personales) | 20 % |
 
@@ -28,13 +28,13 @@ La rúbrica común valora la comprensión de los conceptos (25 %), la aplicació
 
 ## Actividades interactivas y laboratorios
 
-Laboratorios: vocabulario emocional, plan si-entonces, encaje en las seis áreas de la vida laboral, reformulación autocompasiva retroalimentación con el modelo SCI, ecuación de la motivación temporal y los tres círculos de control ante la incertidumbre. Escenarios: un artículo rechazado y una crítica en público. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
+Laboratorios: vocabulario emocional, plan si-entonces, encaje en las seis áreas de la vida laboral, reformulación autocompasiva retroalimentación con el modelo SCI, ecuación de la motivación temporal los tres círculos de control ante la incertidumbre, mapa de recursos de resiliencia, perfil de la dirección de tesis, balance de recuperación y un minuto de respiración guiada. Escenarios: un artículo rechazado y una crítica en público. En el PDF y el EPUB, las actividades aparecen en papel con su solución.
 
 ## Autoevaluación en Aula Global y diapositivas
 
 Las preguntas están exportadas a **Moodle XML** (*Banco de preguntas → Importar → Formato Moodle XML*); cada pregunta conserva su explicación como retroalimentación general.
 
-**Descarga el banco de preguntas:** [todo el libro](moodle/autoevaluacion_todo.xml) · por capítulo: [01](moodle/autoevaluacion_01_que_es.xml) · [02](moodle/autoevaluacion_02_reconocer.xml) · [03](moodle/autoevaluacion_03_regular.xml) · [04](moodle/autoevaluacion_04_bienestar.xml) · [05](moodle/autoevaluacion_05_autocompasion.xml) · [06](moodle/autoevaluacion_06_relaciones.xml) · [07](moodle/autoevaluacion_07_rechazo.xml) · [08](moodle/autoevaluacion_08_equipos_digital.xml) · [09](moodle/autoevaluacion_09_motivacion.xml) · [10](moodle/autoevaluacion_10_incertidumbre.xml)
+**Descarga el banco de preguntas:** [todo el libro](moodle/autoevaluacion_todo.xml) · por capítulo: [01](moodle/autoevaluacion_01_que_es.xml) · [02](moodle/autoevaluacion_02_reconocer.xml) · [03](moodle/autoevaluacion_03_regular.xml) · [04](moodle/autoevaluacion_04_bienestar.xml) · [05](moodle/autoevaluacion_05_autocompasion.xml) · [06](moodle/autoevaluacion_06_relaciones.xml) · [07](moodle/autoevaluacion_07_rechazo.xml) · [08](moodle/autoevaluacion_08_equipos_digital.xml) · [09](moodle/autoevaluacion_09_motivacion.xml) · [10](moodle/autoevaluacion_10_incertidumbre.xml) · [11](moodle/autoevaluacion_11_resiliencia.xml) · [12](moodle/autoevaluacion_12_direccion.xml) · [13](moodle/autoevaluacion_13_limites.xml) · [14](moodle/autoevaluacion_14_atencion.xml)
 
  Las diapositivas de cada capítulo están en [diapositivas/](diapositivas/index.html){target="_blank"}.
 
